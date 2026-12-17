@@ -71,6 +71,7 @@ h3{font-size:15px;margin:14px 0 6px}
 details{margin-top:20px;font-size:14px}summary{cursor:pointer;color:var(--mut);min-height:44px;display:flex;align-items:center}
 .set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px}
 @media(max-width:560px){.sum b{font-size:18px}.grid{grid-template-columns:minmax(0,1fr)}.slot{grid-template-columns:1fr 1fr;}.slot .tot{padding-bottom:0}}
+.cslot{grid-template-columns:1fr 2fr 1fr 1fr auto}@media(max-width:560px){.cslot{grid-template-columns:1fr 1fr}.cslot label:nth-child(2){grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -84,7 +85,7 @@ details{margin-top:20px;font-size:14px}summary{cursor:pointer;color:var(--mut);m
  <h1>Cuti Pampasan</h1>
  <p>Unit Pengambilan Pelajar · baki dalam jam dan minit · <span id="today"></span></p>
  <div class="sum" id="sum"><div><small>Jumlah baki</small><b id="sBal">–</b></div><div><small>Hampir luput (30 hari)</small><b id="sNear">–</b></div><div><small>Menunggu keputusan</small><b id="sPend">–</b></div></div>
- <nav id="nav"><a href="#baki" id="nBaki">Baki Staf</a><a href="#rekod" id="nRekod">Rekod Pampasan</a><a href="#mohon" id="nMohon">Akaun Staf</a></nav>
+ <nav id="nav"><a href="#baki" id="nBaki">Baki Staf</a><a href="#rekod" id="nRekod">Rekod Pampasan</a><a href="#claim" id="nClaim">Claim Cuti Pampasan</a><a href="#mohon" id="nMohon">Akaun Staf</a></nav>
 </header>
 <main>
  <section id="pBaki">
@@ -97,6 +98,14 @@ details{margin-top:20px;font-size:14px}summary{cursor:pointer;color:var(--mut);m
   <div class="bar"><select id="fS" aria-label="Staf"></select><select id="fJ" aria-label="Jenis"><option value="">Semua jenis</option><option value="guna">Permohonan cuti gantian</option><option value="jam">Kerja lebih masa</option></select><select id="fSt" aria-label="Status"><option value="">Semua status</option><option>Menunggu</option><option>Diluluskan</option><option>Tidak diluluskan</option></select></div>
   <p class="note store"></p>
   <div id="rec"></div>
+ </section>
+ <section id="pClaim" hidden>
+  <h2 class="h2">Claim Cuti Pampasan</h2><p class="note">Isi kerja lebih masa yang dituntut untuk seorang staf bagi satu bulan. Tekan Simpan: jam direkod dalam Rekod Pampasan dan Borang Rekod Kerja Lebih Masa (PDF) dijana.</p>
+  <form id="fClaim" class="rc"><div class="grid"><label>Nama staf<select id="cS"></select></label><label>Bulan &amp; tahun<input type="month" id="cB"></label><label class="w">Nama penuh di borang (pilihan)<input id="cN" placeholder="cth. ZUHAIRI BIN MOHD DAUD"></label></div>
+  <h3>Butiran kerja</h3><div id="cRows"></div><button type="button" class="btn s" data-x="cAdd" style="margin-top:8px">+ Tambah baris</button>
+  <div class="calc" id="cCalc"></div><span class="err" id="cErr"></span>
+  <div class="bar" style="margin-top:12px"><button class="btn p" type="submit">Simpan &amp; jana borang</button></div></form>
+  <h3>Claim yang telah direkod bagi bulan ini</h3><div id="cAda"></div>
  </section>
  <section id="pMohon" hidden>
   <h2 class="h2">Kata laluan staf</h2><p class="note">Staf log masuk dengan nama dan kata laluan yang anda tetapkan di sini. Staf boleh menukar kata laluan sendiri selepas log masuk.</p>
@@ -161,8 +170,8 @@ function compute(bil,recs,asOf){recs=recs||REC;asOf=asOf||'9999-12-31';
 /* ===== Paparan ===== */
 const HDR=[document.querySelector('header h1').textContent,document.querySelector('header p').innerHTML];
 function route(){const sv=ROLE==='staf'||PREVIEW!=null;if(!sv){document.querySelector('header h1').textContent=HDR[0];document.querySelector('header p').innerHTML=HDR[1];$('today').textContent=fd(TODAY)}$('sum').hidden=sv;$('nav').hidden=sv;$('setD').hidden=sv;$('pStaf').hidden=!sv;
- const r=sv?'':location.hash==='#rekod'?'rekod':location.hash==='#mohon'&&ROLE==='admin'?'mohon':'baki';$('pBaki').hidden=r!=='baki';$('pRekod').hidden=r!=='rekod';$('pMohon').hidden=r!=='mohon';$('nBaki').className=r==='baki'?'on':'';$('nRekod').className=r==='rekod'?'on':'';$('nMohon').className=r==='mohon'?'on':'';$('nMohon').hidden=ROLE!=='admin';render()}
-function render(){if(ROLE==='staf'||PREVIEW!=null){renderStaf();return}renderMohon();const q=$('q').value.trim().toLowerCase();let ta=0,tn=0,tp=0;
+ const r=sv?'':location.hash==='#rekod'?'rekod':location.hash==='#claim'&&ROLE==='admin'?'claim':location.hash==='#mohon'&&ROLE==='admin'?'mohon':'baki';$('pBaki').hidden=r!=='baki';$('pRekod').hidden=r!=='rekod';$('pMohon').hidden=r!=='mohon';$('pClaim').hidden=r!=='claim';$('nClaim').className=r==='claim'?'on':'';$('nClaim').hidden=ROLE!=='admin';if(r==='claim')initClaim();$('nBaki').className=r==='baki'?'on':'';$('nRekod').className=r==='rekod'?'on':'';$('nMohon').className=r==='mohon'?'on':'';$('nMohon').hidden=ROLE!=='admin';render()}
+function render(){if(ROLE==='staf'||PREVIEW!=null){renderStaf();return}renderMohon();if(cInit&&!$('pClaim').hidden){cCalc();cAda()}const q=$('q').value.trim().toLowerCase();let ta=0,tn=0,tp=0;
  const rows=STAF.map(([bil,nama])=>{const c=compute(bil);ta+=c.aktif;tn+=c.near;tp+=c.pending;return{bil,nama,c}});
  $('sBal').textContent=jm(ta);$('sNear').textContent=jm(tn);$('sPend').textContent=tp;
  $('list').innerHTML=rows.filter(x=>!q||x.nama.toLowerCase().includes(q)||String(x.bil)===q).map(({bil,nama,c})=>{
@@ -319,6 +328,58 @@ function apply(d){if(d.staf&&d.staf.length)STAF=d.staf;REC=d.rekod||[];PROFIL=d.
 const slotTxt=sl=>sl.map(s=>fd(s.tarikh)+' '+(s.mula?t12(s.mula)+' – '+t12(s.tamat):'(sehari penuh)')).join('; ');
 function staffSum(){const bil=MYBIL,c=compute(bil);return{bil,nama:NAMA(bil),aktif:c.aktif,near:c.near,luput:c.luput,next:c.next||'',c}}
 
+/* ===== Admin: Claim Cuti Pampasan (Rekod Kerja Lebih Masa) ===== */
+let CROWS=[],cInit=false;const BLN=['JANUARI','FEBRUARI','MAC','APRIL','MEI','JUN','JULAI','OGOS','SEPTEMBER','OKTOBER','NOVEMBER','DISEMBER'];
+const cMin=r=>{const a=hm(r.dari),b=hm(r.hingga);if(a==null||b==null)return null;let d=b-a;if(d<=0)d+=1440;return d};
+const namaPenuh=b=>{try{return(JSON.parse(localStorage.getItem('cp-nama')||'{}'))[b]||''}catch(e){return''}};
+function initClaim(){const sel=$('cS'),v=sel.value;sel.innerHTML=STAF.map(([b,n])=>`<option value="${b}">${b} · ${esc(n)}</option>`).join('');if(v)sel.value=v;
+ if(!cInit){cInit=true;$('cB').value=TODAY.slice(0,7);CROWS=[{tarikh:'',akt:'',dari:'',hingga:''}];$('cN').value=namaPenuh(+sel.value);drawClaim()}else cCalc();cAda()}
+function drawClaim(){$('cRows').innerHTML=CROWS.map((r,i)=>`<div class="slot cslot" data-ci="${i}"><label>Tarikh<input type="date" data-c="tarikh" value="${r.tarikh}"></label><label>Aktiviti<input data-c="akt" value="${esc(r.akt)}" placeholder="cth. Persediaan konvokesyen"></label><label>Dari<input type="time" data-c="dari" value="${r.dari}"></label><label>Hingga<input type="time" data-c="hingga" value="${r.hingga}"></label><span class="tot">${cMin(r)!=null?jm(cMin(r)):'–'}${CROWS.length>1?` <button type="button" class="btn s" data-x="cRm" data-i="${i}" aria-label="Buang baris">✕</button>`:''}</span></div>`).join('');cCalc()}
+function cBefore(bil,ex){return compute(bil,REC.filter(r=>!ex||!ex.includes(r.id))).aktif}
+function cCalc(){if(!$('cCalc'))return;const bil=+$('cS').value;const tot=CROWS.reduce((a,r)=>a+(cMin(r)||0),0);const bef=cBefore(bil);
+ $('cCalc').innerHTML=`<div><span>Jumlah jam/minit yang dituntut</span><b>${jm(tot)}</b></div><div><span>Baki jam/minit dahulu</span><b>${jm(bef)}</b></div><div><span>Baki jam/minit terkini</span><b>${jm(bef+tot)}</b></div>`}
+function cBulanRecs(bil,ym){return REC.filter(r=>r.bil===bil&&r.jenis==='jam'&&r.tarikh.slice(0,7)===ym).sort((a,b)=>a.tarikh.localeCompare(b.tarikh)||(a.mula||'').localeCompare(b.mula||''))}
+function cAda(){const bil=+$('cS').value,ym=$('cB').value;const L=cBulanRecs(bil,ym);
+ $('cAda').innerHTML=L.length?`<ul class="hist">${L.map(r=>`<li><span><b>+${jm(otMin(r))}</b> ${fd(r.tarikh)}${r.mula?' ('+t12(r.mula)+' – '+t12(r.tamat)+')':''}<small>${esc(r.cat||'')}</small></span></li>`).join('')}</ul><button class="btn s" data-x="cPdf">Jana semula borang bulan ini</button>`:'<p class="note">Belum ada kerja lebih masa direkod untuk staf ini pada bulan ini.</p>'}
+function claimPdf(bil,ym,recs,before){const J=window.jspdf;if(!J||!J.jsPDF)return toast('PDF tidak dapat dimuatkan.');
+ const doc=new J.jsPDF({unit:'mm',format:'a4'});const W=210;let y=18;doc.setFont('helvetica','bold');doc.setFontSize(11);
+ ['SEKSYEN PENGAMBILAN PELAJAR','BAHAGIAN PENGURUSAN AKADEMIK, JABATAN PENDAFTAR','UNIVERSITI SAINS MALAYSIA'].forEach(l=>{doc.text(l,W/2,y,{align:'center'});y+=5.5});
+ y+=2;doc.setLineDashPattern([0.6,0.6],0);doc.line(15,y,195,y);doc.setLineDashPattern([],0);y+=9;doc.setFontSize(10);doc.text('REKOD KERJA LEBIH MASA',20,y);y+=12;
+ doc.text('Nama',20,y);doc.setFont('helvetica','normal');doc.text(': '+(namaPenuh(bil)||NAMA(bil)).toUpperCase(),52,y);doc.setLineDashPattern([0.4,0.8],0);doc.line(55,y+1,130,y+1);doc.setLineDashPattern([],0);y+=9;
+ const[yy,mm]=ym.split('-');doc.setFont('helvetica','bold');doc.text('Bulan & Tahun',20,y);doc.setFont('helvetica','normal');doc.text(': '+BLN[+mm-1]+' '+yy,52,y);doc.setLineDashPattern([0.4,0.8],0);doc.line(55,y+1,130,y+1);doc.setLineDashPattern([],0);y+=11;
+ doc.text(doc.splitTextToSize('Saya mengesahkan bahawa saya telah menjalankan tugas-tugas rasmi yang diarahkan oleh Pegawai/Ketua Seksyen seperti berikut :',170),20,y);y+=12;
+ const X=[20,47,114,139,163,190];doc.setFillColor(200,200,200);doc.rect(X[0],y,X[5]-X[0],12,'F');doc.rect(X[0],y,X[5]-X[0],12);[1,2,4].forEach(i=>doc.line(X[i],y,X[i],y+12));doc.line(X[3],y+6,X[3],y+12);doc.line(X[2],y+6,X[4],y+6);
+ doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('TARIKH',33.5,y+5,{align:'center'});doc.text('(HARI)',33.5,y+9.5,{align:'center'});doc.text('AKTIVITI',80.5,y+7.5,{align:'center'});doc.text('MASA',138.5,y+4.5,{align:'center'});doc.text('DARI',126.5,y+10.5,{align:'center'});doc.text('HINGGA',151,y+10.5,{align:'center'});doc.text('JUMLAH',176.5,y+5,{align:'center'});doc.text('JAM/MINIT',176.5,y+9.5,{align:'center'});
+ y+=12;doc.setFont('helvetica','normal');doc.setFontSize(8);const n=Math.max(7,recs.length);
+ for(let i=0;i<n;i++){const r=recs[i];const ls=r?doc.splitTextToSize(String(r.cat||'').toUpperCase(),63):[];const h=Math.max(11,ls.length*3.6+4);
+  doc.rect(X[0],y,X[5]-X[0],h);for(let k=1;k<5;k++)doc.line(X[k],y,X[k],y+h);
+  if(r){const my=y+h/2+1;doc.text(dmy(r.tarikh),33.5,my-1.6,{align:'center'});doc.text('('+HARI[pd(r.tarikh).getDay()]+')',33.5,my+2,{align:'center'});doc.text(ls,X[1]+2,y+4.5);
+   if(r.mula){doc.text(t12(r.mula),126.5,my,{align:'center'});doc.text(t12(r.tamat),151,my,{align:'center'})}doc.text(jm(otMin(r)).toUpperCase(),176.5,my,{align:'center'})}
+  y+=h;if(y>250&&i<n-1){doc.addPage();y=20}}
+ const tot=recs.reduce((a,r)=>a+otMin(r),0);doc.setFontSize(9);
+ [['Jumlah Jam/Minit Yang DiTuntut',jm(tot)],['Baki Jam/Minit Dahulu',jm(before)],['BAKI JAM/MINIT TERKINI',jm(before+tot)]].forEach(([k,v],i)=>{if(i===2){doc.setFillColor(200,200,200);doc.rect(X[0],y,X[4]-X[0],7,'F')}doc.rect(X[0],y,X[5]-X[0],7);doc.line(X[4],y,X[4],y+7);doc.setFont('helvetica','bold');doc.text(k,(X[0]+X[4])/2,y+4.8,{align:'center'});doc.setFont('helvetica','normal');doc.text(v.toUpperCase(),176.5,y+4.8,{align:'center'});y+=7});
+ y+=20;if(y>265){doc.addPage();y=30}doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('Tarikh',20,y);doc.text(': ..............................',40,y);doc.text('Disahkan Oleh',90,y);doc.text(': ..................................',140,y);
+ y+=14;doc.text('Tarikh',20,y);doc.text(': ..............................',40,y);doc.text('Tandatangan Ketua Bahagian',90,y);doc.text(': ..................................',140,y);
+ doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(130);doc.text('Dijana daripada rekod Cuti Pampasan unit pada '+dmy(TODAY)+'.',W/2,288,{align:'center'});
+ save('Rekod_Kerja_Lebih_Masa_'+bil+'_'+NAMA(bil).replace(/\W+/g,'_')+'_'+ym+'.pdf',new Uint8Array(doc.output('arraybuffer')))}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.c){const i=+t.closest('[data-ci]').dataset.ci;CROWS[i][t.dataset.c]=t.value;const r=CROWS[i];t.closest('[data-ci]').querySelector('.tot').firstChild.textContent=cMin(r)!=null?jm(cMin(r)):'–';cCalc()}
+ if(t.id==='cN'){try{const m=JSON.parse(localStorage.getItem('cp-nama')||'{}');m[$('cS').value]=t.value.trim();localStorage.setItem('cp-nama',JSON.stringify(m))}catch(x){}}});
+document.addEventListener('change',e=>{if(e.target.id==='cS'){$('cN').value=namaPenuh(+e.target.value);cCalc();cAda()}if(e.target.id==='cB')cAda()});
+document.addEventListener('submit',async e=>{if(e.target.id!=='fClaim')return;e.preventDefault();const E=$('cErr');E.textContent='';const bil=+$('cS').value,ym=$('cB').value;
+ if(!/^\d{4}-\d\d$/.test(ym))return E.textContent='Pilih bulan dan tahun.';
+ const rows=CROWS.filter(r=>r.tarikh||r.akt||r.dari||r.hingga);if(!rows.length)return E.textContent='Isi sekurang-kurangnya satu baris.';
+ for(const[i,r]of rows.entries()){if(!valid(r.tarikh))return E.textContent='Baris '+(i+1)+': masukkan tarikh.';if(r.tarikh.slice(0,7)!==ym)return E.textContent='Baris '+(i+1)+': tarikh bukan dalam bulan yang dipilih.';if(r.tarikh>TODAY)return E.textContent='Baris '+(i+1)+': tarikh tidak boleh pada masa hadapan.';
+  if(!r.akt.trim())return E.textContent='Baris '+(i+1)+': masukkan aktiviti.';if(cMin(r)==null)return E.textContent='Baris '+(i+1)+': masukkan masa dari dan hingga.';
+  const a=hm(r.dari),d=cMin(r);if(REC.some(x=>x.bil===bil&&x.jenis==='jam'&&x.tarikh===r.tarikh&&(!x.mula||(()=>{const p=hm(x.mula),q=p+otMin(x);return a<q&&p<a+d})())))return E.textContent='Baris '+(i+1)+': bertindih dengan kerja lebih masa yang sudah direkod.'}
+ const btn=e.target.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Menyimpan…';
+ const before=cBefore(bil),saved=[];
+ try{for(const r of rows){const rec={bil,jenis:'jam',tarikh:r.tarikh,mula:r.dari,tamat:r.hingga,minit:cMin(r),cat:r.akt.trim()};if(!(await put(rec)))throw 0;saved.push(rec)}}catch(x){}
+ btn.disabled=false;btn.textContent='Simpan & jana borang';
+ if(!saved.length)return E.textContent='Gagal simpan. Cuba lagi.';
+ claimPdf(bil,ym,saved.slice().sort((a,b)=>a.tarikh.localeCompare(b.tarikh)),before);
+ toast(saved.length+' baris kerja lebih masa disimpan untuk '+NAMA(bil)+'. Borang PDF sedang disimpan.');
+ if(saved.length<rows.length)E.textContent='Hanya '+saved.length+' daripada '+rows.length+' baris berjaya disimpan.';else{CROWS=[{tarikh:'',akt:'',dari:'',hingga:''}];drawClaim()}cAda()});
+
 /* ===== Admin: akaun staf ===== */
 function renderMohon(){if(ROLE!=='admin')return;
  const kp=$('kpNama');const v=kp.value;kp.innerHTML=STAF.map(([b,n])=>`<option value="${b}">${b} · ${esc(n)}</option>`).join('');if(v)kp.value=v;
@@ -328,7 +389,10 @@ const ACT={
  async setPin(){const bil=+$('kpNama').value,pw=$('kpPin').value;if(pw.length<4)return toast('Kata laluan sekurang-kurangnya 4 aksara.');
   try{await api('setPin',{bil,pw});$('kpPin').value='';toast('Kata laluan ditetapkan untuk '+NAMA(bil)+'.')}catch(e){toast(e.message)}},
  async batal(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti batal?';return}try{await api('batal',{id:b.dataset.id});toast('Permohonan dibatalkan.')}catch(e){toast(e.message)}},
- borang(b){pdf(b.dataset.id)}};
+ borang(b){pdf(b.dataset.id)},
+ cAdd(){if(CROWS.length<15){CROWS.push({tarikh:'',akt:'',dari:'',hingga:''});drawClaim()}},
+ cRm(b){CROWS.splice(+b.dataset.i,1);drawClaim()},
+ cPdf(){const bil=+$('cS').value,ym=$('cB').value;const L=cBulanRecs(bil,ym);if(!L.length)return;const ids=L.map(r=>r.id);claimPdf(bil,ym,L,cBefore(bil,ids))}};
 
 /* ===== Paparan staf ===== */
 const PF=['pfAlamat','pfTel','pfJaw','pfCuti'];
