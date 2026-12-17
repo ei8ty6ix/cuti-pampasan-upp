@@ -315,7 +315,7 @@ window.addEventListener('hashchange',()=>{if(ROLE)route()});
 
 
 /* ===== Sambungan ke Google Sheet (melalui Google Apps Script) ===== */
-const API_TETAP='https://script.google.com/macros/s/AKfycbycob7kw9F5Ck2gAApvmC-c4HN7ym43qRq2qrVXrCG-XPiyrCNtuLFixMsyXDhZ0GjP/exec';/* Tampal URL Web App Apps Script di sini (berakhir dengan /exec). Jika kosong, halaman akan meminta URL. */
+const API_TETAP='https://script.google.com/macros/s/AKfycbwSXrohY4FYRY5Z44iZM7O_9lMU_fzDmmh-1k9wAhrEASgWYlUCmUrsFEIi0gl-S4Be/exec';/* Tampal URL Web App Apps Script di sini (berakhir dengan /exec). Jika kosong, halaman akan meminta URL. */
 let API=API_TETAP.trim();if(API&&!/^https?:\/\//.test(API))API='https://'+API;try{if(!API)API=localStorage.getItem('cp-api')||''}catch(e){}
 let ROLE=null,PREVIEW=null,TOKEN=null,MYBIL=null,PROFIL={},PINSET=[],LMODE='staf';
 const note=t=>document.querySelectorAll('.store').forEach(n=>n.textContent=t);
