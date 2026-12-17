@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuti Pampasan UPP</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1220);--panel:light-dark(#f3f5f9,#121b2e);--card:light-dark(#fff,#0f1829);--ink:light-dark(#152238,#e5ebf6);--mut:light-dark(#5b6880,#9aa8c2);--line:light-dark(#e1e6ef,#223050);--pri:#0b2a5b;--pri2:light-dark(#0b2a5b,#8fb2ff);
+--g:light-dark(#15803d,#4ade80);--gb:light-dark(#dcfce7,#0f2e1d);--y:light-dark(#8a5a00,#facc15);--yb:light-dark(#fef3c7,#33290a);--r:light-dark(#b91c1c,#f87171);--rb:light-dark(#fee2e2,#3a1414);--b:light-dark(#1d4ed8,#93c5fd);--bb:light-dark(#dbeafe,#132a4d);--x:light-dark(#475569,#a3b0c4);--xb:light-dark(#e5e9f0,#1c2840)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--pri);color:#fff;padding:18px max(4vw,16px) 0}
+header h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.1}
+header p{margin:4px 0 0;color:#c7d4ee;font-size:14px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;max-width:760px}
+.sum div{background:#ffffff14;border-radius:10px;padding:10px 12px}.sum small{display:block;color:#c7d4ee;font-size:13px}.sum b{font-size:22px}
+nav{display:flex;gap:4px;margin-top:14px}
+nav a{color:#c7d4ee;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;min-height:44px}
+nav a.on{background:var(--bg);color:var(--ink)}
+main{padding:16px max(4vw,16px) 60px;max-width:1000px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar>input,.bar>select{flex:1 1 160px;width:auto}
+.btn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;white-space:nowrap}
+.btn.p{background:var(--pri);color:#fff;border-color:var(--pri)}.btn.s{min-height:36px;font-size:14px;padding:0 10px}.btn.g{color:var(--g);border-color:var(--g)}.btn.d{color:var(--r);border-color:var(--r)}
+:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+input,select,textarea{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 10px;font-size:16px;width:100%}
+.list{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:0;border-bottom:1px solid var(--line);cursor:pointer;background:var(--card);width:100%;text-align:left}
+.st:last-child{border-bottom:0}.st:hover{background:var(--panel)}
+.tag{width:40px;height:40px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.st b{display:block}.st small{color:var(--mut);font-size:13px}
+.bal{text-align:right;font-variant-numeric:tabular-nums}.bal b{font-size:17px}
+.chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.g{background:var(--gb);color:var(--g)}.y{background:var(--yb);color:var(--y)}.r{background:var(--rb);color:var(--r)}.x{background:var(--xb);color:var(--x)}.b{background:var(--bb);color:var(--b)}
+.note{font-size:13px;color:var(--mut);margin:10px 0}
+.rc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.rc .top{display:flex;gap:10px;align-items:center}
+.rc .top>span:nth-child(2){flex:1}
+.rc table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.rc td,.rc th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}.rc th{color:var(--mut);font-weight:600;font-size:12px}
+.rc .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-start;justify-content:center;padding:3vh 10px;overflow-y:auto;z-index:9}
+.modal.on{display:flex}
+.mb{background:var(--card);border-radius:14px;width:min(680px,100%)}
+.mh{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}.mh h2{margin:0;font-size:19px;flex:1}
+.bd{padding:16px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.big div{background:var(--panel);border-radius:10px;padding:10px}.big small{display:block;color:var(--mut);font-size:12px}.big b{font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid .w{grid-column:1/-1}
+label{font-size:13px;font-weight:600}
+.slot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr auto;gap:6px;align-items:end;padding:8px 0;border-bottom:1px solid var(--line)}
+.slot .tot{font-size:14px;font-weight:600;padding-bottom:10px;white-space:nowrap}
+.calc{background:var(--panel);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
+.calc div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.calc b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.err{color:var(--r);font-size:13px;font-weight:500;display:block;margin-top:6px}
+h3{font-size:15px;margin:14px 0 6px}
+.h2{font-size:18px;margin:22px 0 10px}.h2:first-child{margin-top:4px}
+.pv{background:var(--yb);color:var(--y);padding:10px 12px;border-radius:10px;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+#login{position:fixed;inset:0;z-index:20;background:var(--pri);color:#fff;display:grid;place-items:center;padding:20px;overflow-y:auto}
+#login .box{background:var(--card);color:var(--ink);border-radius:16px;padding:28px 24px;width:min(420px,100%);text-align:center;box-shadow:0 20px 60px #0005}
+#login h1{font-size:26px;margin:12px 0 4px;line-height:1.15}#login .who{background:var(--panel);border-radius:10px;padding:12px;margin:18px 0;font-size:15px}#login .btn{width:100%;font-size:17px;min-height:50px}
+.out{position:absolute;top:14px;right:max(4vw,16px);background:#ffffff1a;color:#fff;border:0;border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer;font-size:14px}header{position:relative}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.pick button{display:flex;gap:10px;align-items:center;text-align:left}
+.hist{list-style:none;margin:0;padding:0}.hist li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hist li small{display:block;color:var(--mut)}
+.toast{pointer-events:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#102445;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:10;font-size:14px;max-width:92vw}.toast.on{display:block}
+details{margin-top:20px;font-size:14px}summary{cursor:pointer;color:var(--mut);min-height:44px;display:flex;align-items:center}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px}
+@media(max-width:560px){.sum b{font-size:18px}.grid{grid-template-columns:minmax(0,1fr)}.slot{grid-template-columns:1fr 1fr;}.slot .tot{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div id="login"><div class="box"><svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 8v12c0 9-7 15-16 18C11 35 4 29 4 20V8z" fill="#0b2a5b"/><text x="20" y="24" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Inter,sans-serif">UPP</text></svg><h1>Sistem Cuti Pampasan</h1><p class="note" style="margin:0">Unit Pengambilan Pelajar</p>
+<form id="fApi" hidden style="text-align:left;margin:16px 0 8px"><p class="note">Sistem belum disambungkan ke Google Sheet. Tampal URL Web App Apps Script (berakhir dengan /exec).</p><input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;margin:4px 0 8px"><button class="btn p" type="submit" style="width:100%">Sambung</button></form>
+<div id="lMain"><div style="display:flex;gap:6px;background:var(--panel);border-radius:10px;padding:4px;margin-top:18px"><button type="button" class="btn p" id="tStaf" style="flex:1">Staf</button><button type="button" class="btn" id="tAdmin" style="flex:1">Admin</button></div>
+<form id="fLogin" style="text-align:left;margin:16px 0 8px"><div id="lNamaW"><label class="note" for="lNama" style="margin:0">Nama</label><select id="lNama" style="width:100%;margin:4px 0 12px"></select></div><label class="note" for="lPin" style="margin:0">Kata laluan</label><input id="lPin" type="password" autocomplete="current-password" style="width:100%;margin:4px 0 6px"><p id="lErr" style="color:var(--r);min-height:1.2em;margin:4px 0;font-size:14px"></p><button class="btn p" id="lBtn" type="submit" style="width:100%;font-size:17px;min-height:50px">Log masuk</button></form>
+<p class="note" id="loginNote">Kata laluan staf diberikan oleh Kerani Cuti.</p></div></div></div>
+<header>
+ <button class="out" id="keluar">Log keluar</button>
+ <h1>Cuti Pampasan</h1>
+ <p>Unit Pengambilan Pelajar · baki dalam jam dan minit · <span id="today"></span></p>
+ <div class="sum" id="sum"><div><small>Jumlah baki</small><b id="sBal">–</b></div><div><small>Hampir luput (30 hari)</small><b id="sNear">–</b></div><div><small>Menunggu keputusan</small><b id="sPend">–</b></div></div>
+ <nav id="nav"><a href="#baki" id="nBaki">Baki Staf</a><a href="#rekod" id="nRekod">Rekod Pampasan</a><a href="#mohon" id="nMohon">Akaun Staf</a></nav>
+</header>
+<main>
+ <section id="pBaki">
+  <div class="bar"><input id="q" placeholder="Cari nama atau nombor" aria-label="Cari"><button class="btn" id="csv">CSV</button><button class="btn" id="xls">Excel</button></div>
+  <p class="note store"></p>
+  <div class="list" id="list"></div>
+ </section>
+ <section id="pRekod" hidden>
+  <div class="bar"><button class="btn p" data-a="newMohon">+ Permohonan cuti gantian</button><button class="btn" data-a="newOT">+ Kerja lebih masa</button></div>
+  <div class="bar"><select id="fS" aria-label="Staf"></select><select id="fJ" aria-label="Jenis"><option value="">Semua jenis</option><option value="guna">Permohonan cuti gantian</option><option value="jam">Kerja lebih masa</option></select><select id="fSt" aria-label="Status"><option value="">Semua status</option><option>Menunggu</option><option>Diluluskan</option><option>Tidak diluluskan</option></select></div>
+  <p class="note store"></p>
+  <div id="rec"></div>
+ </section>
+ <section id="pMohon" hidden>
+  <h2 class="h2">Kata laluan staf</h2><p class="note">Staf log masuk dengan nama dan kata laluan yang anda tetapkan di sini. Staf boleh menukar kata laluan sendiri selepas log masuk.</p>
+  <div class="act" style="display:flex;gap:8px;flex-wrap:wrap"><select id="kpNama" style="flex:1 1 180px;width:auto"></select><input id="kpPin" type="password" placeholder="Kata laluan baharu (min 4 aksara)" autocomplete="new-password" style="flex:1 1 180px;width:auto"><button class="btn s p" data-x="setPin">Tetapkan</button></div>
+  <h2 class="h2">Senarai staf</h2><div id="akses"></div>
+ </section>
+ <section id="pStaf" hidden></section>
+ <details id="setD"><summary>Tetapan pengiraan</summary>
+  <div class="set"><label>Jam bagi cuti sehari penuh<input type="number" id="kadar" min="1" max="24" step="0.5"></label><label>Tempoh sah (bulan)<input type="number" id="bulan" min="1" max="24"></label></div>
+  <p class="note">Tarikh luput dikira dari tarikh bertugas. Jam paling awal luput ditolak dahulu. Permohonan yang masih menunggu keputusan sudah ditolak dari baki supaya jam yang sama tidak dipohon dua kali; jika tidak diluluskan, jam dikembalikan. Semua ini perlu disahkan dengan pekeliling semasa.</p>
+ </details>
+</main>
+<div class="modal" id="modal"><div class="mb" id="mb"></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+let STAF=[[1,'Puan Fadzilla'],[2,'Encik Mohamad Kasyfi'],[3,'Selihan'],[4,'Norazlina'],[6,'Rohaizam'],[7,'Azwan'],[8,'Hanisah'],[9,'Muhamed Azahari'],[10,'Mohd Syahmi'],[11,'Siti Salwa'],[12,'Siti Nor Liana'],[13,'Zuhairi'],[14,'Inengwati'],[15,'Mohd Sabri'],[16,'Nurina Izzati'],[17,'Muhammad Azrul Amri']];
+const NAMA=b=>(STAF.find(s=>s[0]===b)||[0,'?'])[1];
+const $=i=>document.getElementById(i);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const valid=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')&&ymd(pd(s))===s;
+const addM=(s,n)=>{const d=pd(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return ymd(d)};
+const days=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const BL=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const HARI=['AHAD','ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU'];
+const fd=s=>{const d=pd(s);return d.getDate()+' '+BL[d.getMonth()]+' '+d.getFullYear()};
+const dmy=s=>s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4);
+const hm=t=>{if(!/^\d\d:\d\d$/.test(t||''))return null;const[a,b]=t.split(':').map(Number);return a*60+b};
+const t12=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+'.'+String(m).padStart(2,'0')+' '+ap};
+const jm=min=>{min=Math.round(min);const neg=min<0;min=Math.abs(min);const h=Math.floor(min/60),m=min%60;return(neg?'−':'')+(h?h+' jam':'')+(h&&m?' ':'')+(m||!h?m+' minit':'')};
+let TODAY=ymd(new Date());
+let SET={kadar:9,bulan:6};
+$('kadar').value=SET.kadar;$('bulan').value=SET.bulan;$('today').textContent=fd(TODAY);
+let REC=[],col=null,local=true,cur=null;
+const toast=m=>{const t=$('toast');t.textContent=m;t.className='toast on';clearTimeout(t.h);t.h=setTimeout(()=>t.className='toast',3200)};
+const DAY=()=>SET.kadar*60;
+const hariTxt=min=>{const d=Math.floor(min/DAY()+1e-9);return d+' hari'+(min-d*DAY()>0.5?' '+jm(min-d*DAY()):'')};
+
+/* Normalisasi rekod (termasuk rekod lama dalam jam / hari) */
+const otMin=r=>r.minit!=null?r.minit:Math.round((r.jam||0)*60);
+const slotsOf=r=>r.slot&&r.slot.length?r.slot:[{tarikh:r.tarikh,minit:Math.round((r.hari||0)*DAY())}];
+const useMin=r=>slotsOf(r).reduce((s,x)=>s+x.minit,0);
+const stOf=r=>r.status||'Diluluskan';
+
+/* Baki: setiap rekod kerja lebih masa ialah satu lot dengan tarikh luput sendiri; penggunaan (menunggu + diluluskan) ditolak FIFO */
+function compute(bil,recs,asOf){recs=recs||REC;asOf=asOf||'9999-12-31';
+ const lots=recs.filter(r=>r.bil===bil&&r.jenis==='jam').map(r=>({r,luput:addM(r.tarikh,SET.bulan),baki:otMin(r)})).sort((a,b)=>a.r.tarikh.localeCompare(b.r.tarikh)||a.r.id.localeCompare(b.r.id));
+ const uses=recs.filter(r=>r.bil===bil&&r.jenis==='guna'&&stOf(r)!=='Tidak diluluskan'&&(r.tarikhMohon||r.tarikh)<=asOf).sort((a,b)=>(a.tarikhMohon||a.tarikh).localeCompare(b.tarikhMohon||b.tarikh)||a.id.localeCompare(b.id));
+ const fail=[];
+ for(const u of uses){const snap=lots.map(l=>l.baki);let bad=false;
+  for(const s of slotsOf(u)){let need=s.minit;const ok=lots.filter(l=>l.r.tarikh<=s.tarikh&&l.luput>=s.tarikh&&l.baki>0).sort((a,b)=>a.luput.localeCompare(b.luput));
+   if(ok.reduce((a,l)=>a+l.baki,0)<need){bad=true;break}for(const l of ok){if(need<=0)break;const t=Math.min(l.baki,need);l.baki-=t;need-=t}}
+  if(bad){lots.forEach((l,i)=>l.baki=snap[i]);fail.push(u)}}
+ let aktif=0,luput=0,near=0,next=null,total=0;
+ for(const l of lots){total+=otMin(l.r);const d=days(TODAY,l.luput);l.d=d;if(l.baki<=0)l.st='Habis';else if(d<0){l.st='Luput';luput+=l.baki}else{aktif+=l.baki;if(d<=30){near+=l.baki;l.st='Hampir luput'}else l.st='Aktif';if(!next||l.luput<next)next=l.luput}}
+ return{lots,uses,fail,aktif,luput,near,next,total,guna:uses.filter(u=>!fail.includes(u)).reduce((s,u)=>s+useMin(u),0),pending:uses.filter(u=>stOf(u)==='Menunggu').length}}
+
+/* ===== Paparan ===== */
+const HDR=[document.querySelector('header h1').textContent,document.querySelector('header p').innerHTML];
+function route(){const sv=ROLE==='staf'||PREVIEW!=null;if(!sv){document.querySelector('header h1').textContent=HDR[0];document.querySelector('header p').innerHTML=HDR[1];$('today').textContent=fd(TODAY)}$('sum').hidden=sv;$('nav').hidden=sv;$('setD').hidden=sv;$('pStaf').hidden=!sv;
+ const r=sv?'':location.hash==='#rekod'?'rekod':location.hash==='#mohon'&&ROLE==='admin'?'mohon':'baki';$('pBaki').hidden=r!=='baki';$('pRekod').hidden=r!=='rekod';$('pMohon').hidden=r!=='mohon';$('nBaki').className=r==='baki'?'on':'';$('nRekod').className=r==='rekod'?'on':'';$('nMohon').className=r==='mohon'?'on':'';$('nMohon').hidden=ROLE!=='admin';render()}
+function render(){if(ROLE==='staf'||PREVIEW!=null){renderStaf();return}renderMohon();const q=$('q').value.trim().toLowerCase();let ta=0,tn=0,tp=0;
+ const rows=STAF.map(([bil,nama])=>{const c=compute(bil);ta+=c.aktif;tn+=c.near;tp+=c.pending;return{bil,nama,c}});
+ $('sBal').textContent=jm(ta);$('sNear').textContent=jm(tn);$('sPend').textContent=tp;
+ $('list').innerHTML=rows.filter(x=>!q||x.nama.toLowerCase().includes(q)||String(x.bil)===q).map(({bil,nama,c})=>{
+  const chip=c.near>0?`<span class="chip y">${jm(c.near)} hampir luput</span>`:c.aktif>0?`<span class="chip g">Aktif</span>`:`<span class="chip x">Tiada baki</span>`;
+  return`<button class="st" data-bil="${bil}"><span class="tag">${bil}</span><span><b>${esc(nama)}</b><small>${c.next?'Luput terdekat '+fd(c.next):'Belum ada jam aktif'}${c.pending?' · '+c.pending+' menunggu keputusan':''}${c.luput?' · '+jm(c.luput)+' telah luput':''}</small></span><span class="bal"><b>${jm(c.aktif)}</b><br>${chip}</span></button>`}).join('')||'<p class="note" style="padding:12px">Tiada staf sepadan.</p>';
+ renderRec();
+ if(cur!=null&&$('modal').classList.contains('on')&&$('mb').dataset.k==='staf')detail()}
+const STC={Menunggu:'y',Diluluskan:'g','Tidak diluluskan':'r'};
+function renderRec(){const fs=$('fS').value,fj=$('fJ').value,fst=$('fSt').value;
+ const list=REC.filter(r=>(!fs||r.bil===+fs)&&(!fj||r.jenis===fj)&&(!fst||(r.jenis==='guna'&&stOf(r)===fst))).sort((a,b)=>(b.tarikhMohon||b.tarikh).localeCompare(a.tarikhMohon||a.tarikh)||(b.dicipta||'').localeCompare(a.dicipta||''));
+ $('rec').innerHTML=list.map(r=>{if(r.jenis==='jam')return`<div class="rc"><div class="top"><span class="tag">${r.bil}</span><span><b>${esc(NAMA(r.bil))}</b><br><small class="note" style="margin:0">Kerja lebih masa · ${fd(r.tarikh)} (${HARI[pd(r.tarikh).getDay()].toLowerCase()})${r.mula?' · '+t12(r.mula)+' – '+t12(r.tamat):''}${r.cat?' · '+esc(r.cat):''}</small></span><b style="color:var(--g)">+${jm(otMin(r))}</b></div><div class="act"><button class="btn s" data-del="${esc(r.id)}">Padam</button></div></div>`;
+  const st=stOf(r),c=compute(r.bil),failed=c.fail.includes(r);
+  return`<div class="rc"><div class="top"><span class="tag">${r.bil}</span><span><b>${esc(NAMA(r.bil))}</b><br><small class="note" style="margin:0">Permohonan cuti gantian · dimohon ${fd(r.tarikhMohon||r.tarikh)}${r.ruj?' · e-Cuti '+esc(r.ruj):''}</small></span><span style="text-align:right"><b>${jm(useMin(r))}</b><br><span class="chip ${STC[st]}">${st}</span></span></div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Tarikh</th><th>Hari</th><th>Masa</th><th>Jumlah</th></tr></thead><tbody>${slotsOf(r).map(s=>`<tr><td>${dmy(s.tarikh)}</td><td>${HARI[pd(s.tarikh).getDay()]}</td><td>${s.mula?t12(s.mula)+' – '+t12(s.tamat):'Sehari penuh'}</td><td>${jm(s.minit)}</td></tr>`).join('')}</tbody></table></div>
+  ${failed?`<p class="err">Baki tidak lagi mencukupi untuk permohonan ini (jam mungkin telah luput atau dipadam).</p>`:''}${r.tarikhKeputusan?`<p class="note">Keputusan ${fd(r.tarikhKeputusan)}</p>`:''}
+  <div class="act">${st==='Menunggu'?`<button class="btn s g" data-st="Diluluskan" data-id="${esc(r.id)}">Diluluskan</button><button class="btn s d" data-st="Tidak diluluskan" data-id="${esc(r.id)}">Tidak diluluskan</button>`:`<button class="btn s" data-st="Menunggu" data-id="${esc(r.id)}">Kembali ke menunggu</button>`}<button class="btn s" data-pdf="${esc(r.id)}">Borang PDF</button><button class="btn s" data-del="${esc(r.id)}">Padam</button></div></div>`}).join('')||'<p class="note">Belum ada rekod. Tekan butang di atas untuk mula.</p>'}
+
+function open(k,html){$('mb').dataset.k=k;$('mb').innerHTML=html;$('modal').classList.add('on')}
+const close=()=>{$('modal').classList.remove('on');cur=null};
+function detail(){const c=compute(cur);
+ const items=[...c.lots.map(l=>({t:l.r.tarikh,h:`<b>+${jm(otMin(l.r))}</b> kerja lebih masa`,s:`${fd(l.r.tarikh)} · luput ${fd(l.luput)}${l.baki>0&&l.d>=0?' ('+l.d+' hari lagi)':''} · baki ${jm(l.baki)}${l.r.cat?' · '+esc(l.r.cat):''}`,st:l.st})),
+  ...REC.filter(r=>r.bil===cur&&r.jenis==='guna').map(u=>({t:u.tarikhMohon||u.tarikh,h:`<b>−${jm(useMin(u))}</b> cuti gantian`,s:slotsOf(u).map(s=>fd(s.tarikh)).join(', '),st:c.fail.includes(u)?'Baki tak cukup':stOf(u)}))].sort((a,b)=>b.t.localeCompare(a.t));
+ const cls={'Aktif':'g','Hampir luput':'y','Luput':'r','Habis':'x','Baki tak cukup':'r',Menunggu:'y',Diluluskan:'b','Tidak diluluskan':'x'};
+ open('staf',`<div class="mh"><span class="tag">${cur}</span><h2>${esc(NAMA(cur))}</h2><button class="btn s" data-a="close" aria-label="Tutup">✕</button></div><div class="bd">
+ <div class="big"><div><small>Baki</small><b>${jm(c.aktif)}</b></div><div><small>Hampir luput</small><b style="color:var(--y)">${jm(c.near)}</b></div><div><small>Telah luput</small><b style="color:var(--r)">${jm(c.luput)}</b></div></div>
+ <div class="bar"><button class="btn p" data-a="newOT">+ Kerja lebih masa</button><button class="btn" data-a="newMohon">− Permohonan cuti gantian</button></div>
+ <h3>Sejarah</h3><ul class="hist">${items.map(i=>`<li><span>${i.h}<small>${i.s}</small></span><span class="chip ${cls[i.st]}">${i.st}</span></li>`).join('')||'<li class="note">Belum ada rekod.</li>'}</ul>
+ <p class="note">Jumlah terkumpul ${jm(c.total)} · digunakan ${jm(c.guna)}. Untuk padam atau ubah status, buka menu Rekod Pampasan.</p></div>`)}
+const staffSel=(v)=>`<select id="mS">${STAF.map(([b,n])=>`<option value="${b}"${b===v?' selected':''}>${b} · ${esc(n)}</option>`).join('')}</select>`;
+
+/* Borang kerja lebih masa */
+function formOT(){open('ot',`<div class="mh"><h2>Rekod kerja lebih masa</h2><button class="btn s" data-a="close" aria-label="Tutup">✕</button></div><form class="bd" id="fOT"><div class="grid">
+ <label class="w">Nama staf${staffSel(cur)}</label><label>Tarikh bertugas<input type="date" id="oT" max="${TODAY}" value="${TODAY}"></label><label>Hari<input id="oH" readonly></label>
+ <label>Masa mula<input type="time" id="oM"></label><label>Masa tamat<input type="time" id="oE"></label>
+ <label>Jumlah jam layak<input id="oJ" readonly placeholder="dikira dari masa"></label><label>Laras jam layak (minit, pilihan)<input type="number" id="oA" min="0" step="5" placeholder="kosongkan jika ikut masa"></label>
+ <label class="w">Tujuan / catatan<input id="oC" placeholder="cth. Hari Terbuka"></label></div><span class="err" id="oErr"></span><div class="bar" style="margin-top:12px"><button class="btn p" type="submit">Simpan</button><button class="btn" type="button" data-a="close">Batal</button></div></form>`);otCalc()}
+function otMinutes(){const a=hm($('oM').value),b=hm($('oE').value);if(a==null||b==null)return null;let d=b-a;if(d<=0)d+=1440;return d}
+function otCalc(){const t=$('oT').value;$('oH').value=valid(t)?HARI[pd(t).getDay()]:'';const d=otMinutes();const adj=$('oA').value;$('oJ').value=adj!==''?jm(+adj):d!=null?jm(d):''}
+
+/* Borang permohonan cuti gantian (ikut borang unit) */
+let SLOTS=[];
+function formMohon(){SLOTS=[{tarikh:'',mula:'',tamat:'',penuh:false}];const sv=ROLE==='staf'||PREVIEW!=null;const sb=sv?(staffSum()||{}).bil:cur;
+ open('mohon',`<div class="mh"><h2>Permohonan cuti gantian</h2><button class="btn s" data-a="close" aria-label="Tutup">✕</button></div><form class="bd" id="fM"><div class="grid">
+ ${sv?`<input type="hidden" id="mS" value="${sb}"><input type="hidden" id="mSt" value="Dihantar"><label>Nama<input readonly value="${esc(NAMA(sb))}"></label><label>Tarikh permohonan<input type="date" id="mT" value="${TODAY}" readonly></label><label class="w">No. rujukan e-Cuti (jika ada)<input id="mR"></label>`:
+ `<label>Nama staf${staffSel(cur)}</label><label>Tarikh permohonan<input type="date" id="mT" max="${TODAY}" value="${TODAY}"></label>
+ <label>No. rujukan e-Cuti (pilihan)<input id="mR"></label><label>Status<select id="mSt"><option>Menunggu</option><option>Diluluskan</option><option>Tidak diluluskan</option></select></label>`}</div>
+ <h3>Tarikh dan masa cuti</h3><div id="slots"></div><button type="button" class="btn s" data-a="addSlot" style="margin-top:8px">+ Tambah baris</button>
+ <div class="calc" id="mCalc"></div><span class="err" id="mErr"></span>
+ ${sv?'<p class="note">Permohonan terus direkod dan dihantar kepada Kerani Cuti untuk keputusan. Borang PDF disimpan secara automatik.</p>':''}<div class="bar" style="margin-top:12px"><button class="btn p" type="submit">${sv?'Hantar permohonan':'Simpan permohonan'}</button><button class="btn" type="button" data-a="close">Batal</button></div></form>`);drawSlots()}
+const totHtml=(s,i)=>`${s.tarikh&&valid(s.tarikh)?HARI[pd(s.tarikh).getDay()]+' · ':''}${slotMin(s)!=null?jm(slotMin(s)):'–'}${SLOTS.length>1?` <button type="button" class="btn s" data-rm="${i}" aria-label="Buang baris">✕</button>`:''}`;
+function drawSlots(){$('slots').innerHTML=SLOTS.map((s,i)=>`<div class="slot" data-i="${i}"><label>Tarikh<input type="date" data-f="tarikh" value="${s.tarikh}"></label>
+ <label>Masa mula<input type="time" data-f="mula" value="${s.mula}" ${s.penuh?'disabled':''}></label><label>Masa tamat<input type="time" data-f="tamat" value="${s.tamat}" ${s.penuh?'disabled':''}></label>
+ <label style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" data-f="penuh" ${s.penuh?'checked':''} style="width:20px;min-height:0">Sehari penuh</label>
+ <span class="tot">${totHtml(s,i)}</span></div>`).join('');mCalc()}
+function slotMin(s){if(s.penuh)return DAY();const a=hm(s.mula),b=hm(s.tamat);if(a==null||b==null)return null;return b>a?b-a:null}
+function bakiFor(bil,t){return compute(bil,null,ROLE==='staf'?null:t).aktif}
+function mCalc(){if(!$('mCalc'))return;const bil=+$('mS').value,t=$('mT').value||TODAY;const before=bakiFor(bil,t);const req=SLOTS.reduce((s,x)=>s+(slotMin(x)||0),0);
+ $('mCalc').innerHTML=`<div><span>Baki jam lebih masa pada tarikh permohonan</span><b>${jm(before)}</b></div><div><span>Jumlah jam yang dipohon</span><b>${jm(req)}</b></div><div><span>Baki jam lebih masa terkini</span><b style="color:${before-req<0?'var(--r)':'inherit'}">${jm(before-req)}</b></div>`}
+
+/* ===== Simpan / padam ===== */
+async function put(r){r.id=r.id||(Date.now().toString(36)+Math.random().toString(36).slice(2,6));r.dicipta=r.dicipta||new Date().toISOString();
+ try{await api('simpan',{rekod:r});return true}catch(e){toast('Gagal simpan: '+e.message);return false}}
+async function del(id){const r=REC.find(x=>x.id===id);if(!r)return;
+ if(r.jenis==='jam'){const rest=REC.filter(x=>x.id!==id);if(compute(r.bil,rest).fail.length>compute(r.bil).fail.length)return toast('Tidak boleh padam: jam ini sedang digunakan oleh permohonan cuti.')}
+ try{await api('padam',{id});toast('Rekod dipadam.')}catch(e){toast('Gagal padam: '+e.message)}}
+async function setStatus(id,st){const r={...REC.find(x=>x.id===id)};const old=stOf(r);r.status=st;r.tarikhKeputusan=st==='Menunggu'?'':TODAY;
+ if(old==='Tidak diluluskan'&&st!=='Tidak diluluskan'){const t=compute(r.bil,REC.map(x=>x.id===id?r:x));if(t.fail.some(u=>u.id===id))return toast('Baki tidak mencukupi untuk mengaktifkan semula permohonan ini.')}
+ if(await put(r))toast('Status: '+st)}
+
+/* ===== PDF borang ===== */
+function pdf(id){const r=REC.find(x=>x.id===id);const t=r.tarikhMohon||r.tarikh;
+ return borangPdf({bil:r.bil,t,sl:slotsOf(r),before:compute(r.bil,REC.filter(x=>x.id!==id),t).aktif,req:useMin(r),st:stOf(r),tk:r.tarikhKeputusan,pr:r.prof||PROFIL[r.bil]})}
+function borangPdf({bil,t,sl,before,req,st,tk,pr}){const J=window.jspdf;if(!J||!J.jsPDF){toast('PDF tidak dapat dimuatkan.');return false}const r={bil};
+ const doc=new J.jsPDF({unit:'mm',format:'a4'});const W=210;let y=20;
+ doc.setFont('helvetica','normal');doc.setFontSize(11);['SEKSYEN PENGAMBILAN PELAJAR','BAHAGIAN PENGURUSAN AKADEMIK','JABATAN PENDAFTAR','UNIVERSITI SAINS MALAYSIA'].forEach(l=>{doc.text(l,W/2,y,{align:'center'});y+=5.5});
+ doc.line(15,y,195,y);y+=10;doc.setFont('helvetica','bold');doc.text('BORANG PERMOHONAN CUTI GANTIAN',W/2,y,{align:'center'});y+=10;doc.setFont('helvetica','normal');doc.setFontSize(10);
+ const row=(k,v)=>{doc.text(k,20,y);doc.text(': '+v,70,y);doc.line(72,y+1,190,y+1);y+=9};
+ const P=pr||{};const rowL=(k,v)=>{const ls=v?doc.splitTextToSize(String(v).toUpperCase(),116):[''];doc.text(k,20,y);ls.forEach((l,i)=>{doc.text((i?'  ':': ')+l,70,y);doc.line(72,y+1,190,y+1);y+=(i<ls.length-1?6:9)})};
+ row('Nama',NAMA(r.bil).toUpperCase());rowL('Alamat Tetap',P.alamat);rowL('Jawatan',P.jawatan);rowL('Alamat Semasa Cuti',P.cuti);
+ y+=2;const cx=[20,50,80,145,190];doc.setFillColor(225,225,225);doc.rect(20,y,170,8,'F');doc.setFont('helvetica','bold');['TARIKH','HARI','MASA','JUMLAH JAM/MINIT'].forEach((h,i)=>doc.text(h,(cx[i]+cx[i+1])/2,y+5.5,{align:'center'}));doc.setFont('helvetica','normal');
+ const n=Math.max(4,sl.length);const h=8+n*8;for(let i=0;i<=n+1;i++){const yy=y+(i?8+(i-1)*8:0);doc.line(20,yy,190,yy)}cx.forEach(x=>doc.line(x,y,x,y+h));
+ sl.forEach((s,i)=>{const yy=y+8+i*8+5.5;doc.text(dmy(s.tarikh),35,yy,{align:'center'});doc.text(HARI[pd(s.tarikh).getDay()],65,yy,{align:'center'});doc.text(s.mula?t12(s.mula)+' - '+t12(s.tamat):'SEHARI PENUH',112.5,yy,{align:'center'});doc.text(jm(s.minit).toUpperCase(),167.5,yy,{align:'center'})});
+ y+=h+12;doc.text('TARIKH : '+dmy(t),20,y);doc.text('NO. TEL : '+(P.tel||'__________'),85,y);doc.text('TANDATANGAN : __________',140,y);y+=14;
+ const row2=(k,v)=>{doc.text(k,20,y);doc.text(': '+v,100,y);doc.line(102,y+1,170,y+1);y+=9};
+ row2('Baki Jam Lebih Masa Pada Tarikh Pemohonan',jm(before).toUpperCase());row2('Jumlah Jam Yang Dipohon',jm(req).toUpperCase());row2('Baki Jam Lebih Masa Terkini',jm(before-req).toUpperCase());row2('Tandatangan Kerani Rekod Cuti','');
+ y+=8;doc.setLineDashPattern([1,1],0);doc.line(15,y,195,y);doc.setLineDashPattern([],0);y+=14;
+ doc.text('PEMOHON  :',20,y);doc.rect(50,y-5,10,7);doc.text('DILULUSKAN',64,y);doc.rect(115,y-5,10,7);doc.text('TIDAK DILULUSKAN',129,y);doc.setFont('helvetica','bold');if(st==='Diluluskan')doc.text('X',53.3,y);if(st==='Tidak diluluskan')doc.text('X',118.3,y);doc.setFont('helvetica','normal');
+ y+=14;doc.text('TARIKH : '+(tk?dmy(tk):'__________'),20,y);doc.text('TANDATANGAN : __________',120,y);
+ doc.setFontSize(7);doc.setTextColor(130);doc.text('Dijana daripada rekod Cuti Pampasan unit pada '+dmy(TODAY)+'.',W/2,288,{align:'center'});
+ save('Borang_Cuti_Gantian_'+r.bil+'_'+NAMA(r.bil).replace(/\W+/g,'_')+'_'+t+'.pdf',new Uint8Array(doc.output('arraybuffer')));return true}
+
+/* ===== Eksport ===== */
+function table(){const head=['Bil','Nama','Baki (minit)','Baki','Hampir luput','Telah luput','Luput terdekat','Digunakan','Menunggu keputusan'];return[head,...STAF.map(([b,n])=>{const c=compute(b);return[b,n,c.aktif,jm(c.aktif),jm(c.near),jm(c.luput),c.next?fd(c.next):'',jm(c.guna),c.pending]})]}
+function save(name,data){const type=name.endsWith('.pdf')?'application/pdf':name.endsWith('.csv')?'text/csv;charset=utf-8':'application/octet-stream';
+ const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}
+$('csv').onclick=()=>{const t=table().map(r=>r.map(v=>/[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v).join(',')).join('\r\n');save('Baki_Cuti_Pampasan_'+TODAY+'.csv','\ufeff'+t,t.replace(/,/g,'\t'))};
+$('xls').onclick=()=>{if(!window.XLSX)return toast('Excel tidak dapat dimuatkan. Guna CSV.');const wb=XLSX.utils.book_new();
+ const ws=XLSX.utils.aoa_to_sheet([['Baki Cuti Pampasan · Unit Pengambilan Pelajar · '+fd(TODAY)],[],...table()]);ws['!cols']=[{wch:5},{wch:26},{wch:12},{wch:18},{wch:16},{wch:16},{wch:14},{wch:16},{wch:10}];XLSX.utils.book_append_sheet(wb,ws,'Baki');
+ const rk=[['Bil','Nama','Jenis','Tarikh','Masa','Jumlah','Status','Catatan / e-Cuti']];REC.slice().sort((a,b)=>(a.tarikhMohon||a.tarikh).localeCompare(b.tarikhMohon||b.tarikh)).forEach(r=>{if(r.jenis==='jam')rk.push([r.bil,NAMA(r.bil),'Kerja lebih masa',r.tarikh,r.mula?r.mula+'-'+r.tamat:'',jm(otMin(r)),'',r.cat||'']);else slotsOf(r).forEach(s=>rk.push([r.bil,NAMA(r.bil),'Cuti gantian',s.tarikh,s.mula?s.mula+'-'+s.tamat:'Sehari penuh',jm(s.minit),stOf(r),r.ruj||'']))});
+ const ws2=XLSX.utils.aoa_to_sheet(rk);ws2['!cols']=[{wch:5},{wch:26},{wch:16},{wch:12},{wch:14},{wch:16},{wch:16},{wch:24}];XLSX.utils.book_append_sheet(wb,ws2,'Rekod');
+ save('Cuti_Pampasan_'+TODAY+'.xlsx',new Uint8Array(XLSX.write(wb,{bookType:'xlsx',type:'array'})))};
+
+/* ===== Peristiwa ===== */
+document.addEventListener('click',e=>{const t=e.target;
+ const s=t.closest('.st');if(s){cur=+s.dataset.bil;detail();return}
+ const a=t.closest('[data-a]');if(a){const v=a.dataset.a;if(v==='close')close();else if(v==='newOT')formOT();else if(v==='newMohon')formMohon();else if(v==='addSlot'){if(SLOTS.length<6){SLOTS.push({tarikh:'',mula:'',tamat:'',penuh:false});drawSlots()}}return}
+ const x=t.closest('[data-x]');if(x){ACT[x.dataset.x](x);return}
+ const rm=t.closest('[data-rm]');if(rm){SLOTS.splice(+rm.dataset.rm,1);drawSlots();return}
+ const st=t.closest('[data-st]');if(st){setStatus(st.dataset.id,st.dataset.st);return}
+ const p=t.closest('[data-pdf]');if(p){pdf(p.dataset.pdf);return}
+ const d=t.closest('[data-del]');if(d){if(d.dataset.sure)del(d.dataset.del);else{d.dataset.sure=1;d.textContent='Pasti padam?';d.classList.add('d');setTimeout(()=>{if(d.isConnected){delete d.dataset.sure;d.textContent='Padam';d.classList.remove('d')}},3000)}}});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.closest('#fOT'))otCalc();
+ if(t.dataset.f){const i=+t.closest('.slot').dataset.i;SLOTS[i][t.dataset.f]=t.type==='checkbox'?t.checked:t.value;if(t.type==='checkbox')drawSlots();else{t.closest('.slot').querySelector('.tot').innerHTML=totHtml(SLOTS[i],i);mCalc()}}
+ if(t.id==='mS'||t.id==='mT')mCalc()});
+document.addEventListener('change',e=>{if(e.target.id==='mS'||e.target.id==='mT')mCalc();if(e.target.closest&&e.target.closest('#fOT'))otCalc()});
+document.addEventListener('submit',async e=>{e.preventDefault();
+ if(e.target.id==='fOT'){const E=$('oErr');const bil=+$('mS').value,t=$('oT').value,d=otMinutes(),adj=$('oA').value;
+  if(!valid(t))return E.textContent='Masukkan tarikh bertugas.';if(t>TODAY)return E.textContent='Tarikh bertugas tidak boleh pada masa hadapan.';if(d==null)return E.textContent='Masukkan masa mula dan masa tamat.';
+  const min=adj!==''?Math.round(+adj):d;if(!(min>0))return E.textContent='Jumlah jam mesti lebih daripada 0.';if(min>d)return E.textContent='Jam layak tidak boleh melebihi tempoh bertugas ('+jm(d)+').';
+  const a=hm($('oM').value);if(REC.some(r=>r.bil===bil&&r.jenis==='jam'&&r.tarikh===t&&(!r.mula||(()=>{const x=hm(r.mula),y=x+otMin(r);return a<y&&x<a+d})())))return E.textContent='Bertindih dengan rekod kerja lebih masa lain pada tarikh yang sama.';
+  if(await put({bil,jenis:'jam',tarikh:t,mula:$('oM').value,tamat:$('oE').value,minit:min,cat:$('oC').value.trim()})){toast('+'+jm(min)+' untuk '+NAMA(bil));close()}}
+ if(e.target.id==='fM'){const E=$('mErr');const bil=+$('mS').value,t=$('mT').value,st=$('mSt').value;
+  if(!valid(t))return E.textContent='Masukkan tarikh permohonan.';
+  for(const [i,s] of SLOTS.entries()){if(!valid(s.tarikh))return E.textContent='Baris '+(i+1)+': masukkan tarikh cuti.';if(slotMin(s)==null)return E.textContent='Baris '+(i+1)+': masa tamat mesti selepas masa mula.'}
+  const slot=SLOTS.map(s=>({tarikh:s.tarikh,mula:s.penuh?'':s.mula,tamat:s.penuh?'':s.tamat,minit:slotMin(s)}));
+  if(ROLE==='staf'||PREVIEW!=null)return staffSubmit(slot,E);
+  const clash=slot.find(s=>REC.some(r=>r.bil===bil&&r.jenis==='guna'&&stOf(r)!=='Tidak diluluskan'&&slotsOf(r).some(x=>x.tarikh===s.tarikh&&(!x.mula||!s.mula||(hm(s.mula)<hm(x.tamat)&&hm(x.mula)<hm(s.tamat))))));
+  if(clash)return E.textContent='Sudah ada permohonan cuti pada '+fd(clash.tarikh)+' yang bertindih masa.';
+  const r={bil,jenis:'guna',tarikhMohon:t,slot,ruj:$('mR').value.trim(),status:st,tarikhKeputusan:st==='Menunggu'?'':TODAY};
+  if(st!=='Tidak diluluskan'){const test=compute(bil,[...REC,{...r,id:'~'}]);if(test.fail.some(u=>u.id==='~'))return E.textContent='Baki tidak mencukupi. Baki semasa '+jm(compute(bil).aktif)+'; jam yang luput pada tarikh cuti tidak boleh digunakan.'}
+  if(await put(r)){toast('Permohonan '+jm(useMin(r))+' disimpan untuk '+NAMA(bil));close();if(location.hash!=='#rekod')location.hash='rekod'}}});
+$('q').addEventListener('input',render);
+['fS','fJ','fSt'].forEach(i=>$(i).addEventListener('change',renderRec));
+const isiFS=()=>$('fS').innerHTML='<option value="">Semua staf</option>'+STAF.map(([b,n])=>`<option value="${b}">${b} · ${esc(n)}</option>`).join('');
+for(const id of['kadar','bulan'])$(id).addEventListener('change',async()=>{try{await api('tetapan',{kadar:+$('kadar').value,bulan:+$('bulan').value});toast('Tetapan disimpan.')}catch(e){toast('Gagal simpan tetapan: '+e.message)}});
+window.addEventListener('hashchange',()=>{if(ROLE)route()});
+
+
+/* ===== Sambungan ke Google Sheet (melalui Google Apps Script) ===== */
+const API_TETAP='';/* Tampal URL Web App Apps Script di sini (berakhir dengan /exec). Jika kosong, halaman akan meminta URL. */
+let API=API_TETAP;try{if(!API)API=localStorage.getItem('cp-api')||''}catch(e){}
+let ROLE=null,PREVIEW=null,TOKEN=null,MYBIL=null,PROFIL={},PINSET=[],LMODE='staf';
+const note=t=>document.querySelectorAll('.store').forEach(n=>n.textContent=t);
+async function api(action,data){if(!API)throw new Error('URL Apps Script belum ditetapkan.');
+ let j;try{const res=await fetch(API,{method:'POST',body:JSON.stringify({action,token:TOKEN,...(data||{})})});j=await res.json()}catch(e){throw new Error('Tidak dapat menghubungi pelayan. Semak sambungan internet.')}
+ if(!j.ok){if(j.code==='sesi'){keluar(j.error)}throw new Error(j.error||'Ralat pelayan.')}
+ if(j.data)apply(j.data);return j}
+function apply(d){if(d.staf&&d.staf.length)STAF=d.staf;REC=d.rekod||[];PROFIL=d.profil||{};PINSET=d.pin||[];if(d.set)Object.assign(SET,d.set);if(d.hariIni)TODAY=d.hariIni;
+ $('kadar').value=SET.kadar;$('bulan').value=SET.bulan;isiFS();local=false;note('Rekod disimpan dalam Google Sheet unit. Dikemas kini '+new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'})+'.');if(ROLE)render()}
+
+const slotTxt=sl=>sl.map(s=>fd(s.tarikh)+' '+(s.mula?t12(s.mula)+' – '+t12(s.tamat):'(sehari penuh)')).join('; ');
+function staffSum(){const bil=MYBIL,c=compute(bil);return{bil,nama:NAMA(bil),aktif:c.aktif,near:c.near,luput:c.luput,next:c.next||'',c}}
+
+/* ===== Admin: akaun staf ===== */
+function renderMohon(){if(ROLE!=='admin')return;
+ const kp=$('kpNama');const v=kp.value;kp.innerHTML=STAF.map(([b,n])=>`<option value="${b}">${b} · ${esc(n)}</option>`).join('');if(v)kp.value=v;
+ $('akses').innerHTML=`<ul class="hist">${STAF.map(([b,n])=>{const p=PROFIL[b]||{};const ada=PINSET.includes(b);
+  return`<li><span><b>${b} · ${esc(n)}</b><small>${[p.jawatan,p.tel,p.alamat].filter(Boolean).map(esc).join(' · ')||'Maklumat belum diisi oleh staf'}</small></span><span class="chip ${ada?'g':'x'}">${ada?'Ada kata laluan':'Belum ada kata laluan'}</span></li>`}).join('')}</ul>`}
+const ACT={
+ async setPin(){const bil=+$('kpNama').value,pw=$('kpPin').value;if(pw.length<4)return toast('Kata laluan sekurang-kurangnya 4 aksara.');
+  try{await api('setPin',{bil,pw});$('kpPin').value='';toast('Kata laluan ditetapkan untuk '+NAMA(bil)+'.')}catch(e){toast(e.message)}},
+ async batal(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti batal?';return}try{await api('batal',{id:b.dataset.id});toast('Permohonan dibatalkan.')}catch(e){toast(e.message)}},
+ borang(b){pdf(b.dataset.id)}};
+
+/* ===== Paparan staf ===== */
+const PF=['pfAlamat','pfTel','pfJaw','pfCuti'];
+function renderStaf(){const f=$('fProf');const keep=f&&f.dataset.dirty?PF.map(i=>$(i).value):null;const ae=document.activeElement&&document.activeElement.id;renderStaf0();
+ if(keep&&$('fProf')){PF.forEach((i,k)=>$(i).value=keep[k]);$('fProf').dataset.dirty=1;if(PF.includes(ae))$(ae).focus()}}
+document.addEventListener('input',ev=>{const f=ev.target.closest&&ev.target.closest('#fProf');if(f)f.dataset.dirty=1});
+function renderStaf0(){const box=$('pStaf');const sm=staffSum(),c=sm.c;
+ document.querySelector('header h1').textContent=sm.nama;document.querySelector('header p').innerHTML=`Bil ${sm.bil} · Cuti Pampasan · ${esc(fd(TODAY))}`;
+ const cls={'Aktif':'g','Hampir luput':'y','Luput':'r','Habis':'x','Baki tak cukup':'r',Menunggu:'y',Diluluskan:'b','Tidak diluluskan':'x'};
+ const mohon=REC.filter(r=>r.jenis==='guna').sort((a,b)=>(b.tarikhMohon||'').localeCompare(a.tarikhMohon||'')||(b.dicipta||'').localeCompare(a.dicipta||''));
+ const P=PROFIL[sm.bil]||{};
+ box.innerHTML=`<div class="big"><div><small>Baki anda</small><b>${jm(sm.aktif)}</b></div><div><small>Hampir luput (30 hari)</small><b style="color:var(--y)">${jm(sm.near)}</b></div><div><small>Telah luput</small><b style="color:var(--r)">${jm(sm.luput)}</b></div></div>
+ ${sm.next?`<p class="note">Jam paling awal luput pada <b>${fd(sm.next)}</b>.</p>`:''}
+ <button class="btn p" data-a="newMohon">+ Permohonan cuti gantian</button>
+ <h2 class="h2">Permohonan saya</h2>${mohon.map(r=>{const st=c.fail.includes(r)?'Baki tak cukup':stOf(r);return`<div class="rc"><div class="top"><span><b>${jm(useMin(r))}</b><br><small class="note" style="margin:0">${esc(slotTxt(slotsOf(r)))}</small><br><small class="note" style="margin:0">Dimohon ${fd(r.tarikhMohon)}${r.tarikhKeputusan?' · keputusan '+fd(r.tarikhKeputusan):''}</small></span><span class="chip ${cls[st]||'x'}">${esc(st==='Menunggu'?'Menunggu kelulusan':st)}</span></div><div class="act"><button class="btn s" data-x="borang" data-id="${esc(r.id)}">Borang PDF</button>${st==='Menunggu'&&r.dariStaf?`<button class="btn s" data-x="batal" data-id="${esc(r.id)}">Batal permohonan</button>`:''}</div></div>`}).join('')||'<p class="note">Belum ada permohonan.</p>'}
+ <h2 class="h2">Jam kerja lebih masa</h2><ul class="hist">${c.lots.slice().reverse().map(l=>`<li><span><b>+${jm(otMin(l.r))}</b> ${fd(l.r.tarikh)}${l.r.mula?' ('+t12(l.r.mula)+' – '+t12(l.r.tamat)+')':''}<small>Luput ${fd(l.luput)} · baki ${jm(l.baki)}${l.r.cat?' · '+esc(l.r.cat):''}</small></span><span class="chip ${cls[l.st]||'x'}">${esc(l.st)}</span></li>`).join('')||'<li class="note">Belum ada rekod.</li>'}</ul>
+ <h2 class="h2">Maklumat saya</h2><form id="fProf" class="rc"><div class="grid"><label class="w">Alamat tetap<textarea id="pfAlamat" rows="2">${esc(P.alamat||'')}</textarea></label><label>No. telefon<input id="pfTel" type="tel" inputmode="tel" value="${esc(P.tel||'')}"></label><label>Jawatan<input id="pfJaw" value="${esc(P.jawatan||'')}"></label><label class="w">Alamat semasa cuti<textarea id="pfCuti" rows="2">${esc(P.cuti||'')}</textarea></label></div><div class="act"><button class="btn s p" type="submit">Simpan maklumat</button><small class="note" style="margin:0">Maklumat ini diisi ke dalam borang PDF.</small></div></form>
+ <details><summary>Tukar kata laluan</summary><form id="fPw" class="rc"><div class="grid"><label>Kata laluan semasa<input id="pwLama" type="password" autocomplete="current-password"></label><label>Kata laluan baharu<input id="pwBaru" type="password" autocomplete="new-password"></label></div><div class="act"><button class="btn s p" type="submit">Tukar</button></div></form></details>
+ <p class="note store"></p><p class="note">Rekod kerja lebih masa dan keputusan permohonan hanya boleh diubah oleh Kerani Cuti.</p>`;
+ note('Dikemas kini '+new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'})+'.')}
+async function staffSubmit(slot,E){const sm=staffSum();const req=slot.reduce((a,s)=>a+s.minit,0);const avail=sm.aktif;
+ if(req>avail)return E.textContent='Baki tidak mencukupi: baki '+jm(avail)+', dipohon '+jm(req)+'.';
+ const btn=document.querySelector('#fM [type=submit]');btn.disabled=true;btn.textContent='Menghantar…';
+ try{const j=await api('mohon',{slot,ruj:$('mR').value.trim()});close();toast('Permohonan '+jm(req)+' dihantar. Borang PDF sedang disimpan.');if(j.id)pdf(j.id)}
+ catch(e){E.textContent=e.message;btn.disabled=false;btn.textContent='Hantar permohonan'}}
+document.addEventListener('submit',async ev=>{const id=ev.target.id;if(id!=='fProf'&&id!=='fPw')return;ev.preventDefault();
+ if(id==='fProf'){const prof={alamat:$('pfAlamat').value.trim(),tel:$('pfTel').value.trim(),jawatan:$('pfJaw').value.trim(),cuti:$('pfCuti').value.trim()};
+  try{delete $('fProf').dataset.dirty;await api('profil',{prof});toast('Maklumat disimpan.')}catch(e){toast(e.message)}}
+ if(id==='fPw'){const lama=$('pwLama').value,baru=$('pwBaru').value;if(baru.length<4)return toast('Kata laluan baharu sekurang-kurangnya 4 aksara.');
+  try{await api('tukarPin',{lama,baru});$('pwLama').value='';$('pwBaru').value='';toast('Kata laluan ditukar.')}catch(e){toast(e.message)}}});
+
+/* ===== Log masuk ===== */
+function simpanSesi(){try{sessionStorage.setItem('cp-sesi',JSON.stringify({TOKEN,ROLE,MYBIL}))}catch(e){}}
+function isiNama(){const sel=$('lNama'),v=sel.value;sel.innerHTML='<option value="">Pilih nama anda</option>'+STAF.map(([b,n])=>`<option value="${b}">${b} · ${esc(n)}</option>`).join('');if(v)sel.value=v}
+function showLogin(msg){$('login').hidden=false;$('fApi').hidden=!!API;$('lMain').hidden=!API;if(!API)return;
+ $('tStaf').className='btn'+(LMODE==='staf'?' p':'');$('tAdmin').className='btn'+(LMODE==='admin'?' p':'');$('lNamaW').hidden=LMODE!=='staf';
+ $('loginNote').textContent=LMODE==='staf'?'Kata laluan staf diberikan oleh Kerani Cuti.':'Log masuk Kerani Cuti (admin).';$('lPin').value='';$('lErr').textContent=msg||'';isiNama()}
+function keluar(msg){TOKEN=null;ROLE=null;MYBIL=null;REC=[];try{sessionStorage.removeItem('cp-sesi')}catch(e){}close();showLogin(msg)}
+$('tStaf').onclick=()=>{LMODE='staf';showLogin()};$('tAdmin').onclick=()=>{LMODE='admin';showLogin()};
+$('keluar').onclick=()=>keluar();
+$('fApi').onsubmit=async ev=>{ev.preventDefault();const u=$('apiUrl').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u))return toast('URL mesti bermula https://script.google.com/macros/s/ dan berakhir /exec');
+ API=u;try{localStorage.setItem('cp-api',u)}catch(e){}showLogin();muatNama()};
+$('fLogin').onsubmit=async ev=>{ev.preventDefault();const E=$('lErr');E.textContent='';const pw=$('lPin').value;const bil=+$('lNama').value;
+ if(LMODE==='staf'&&!bil)return E.textContent='Pilih nama anda.';if(!pw)return E.textContent='Masukkan kata laluan.';
+ $('lBtn').disabled=true;$('lBtn').textContent='Menyemak…';
+ try{const j=await api('login',LMODE==='admin'?{admin:true,pw}:{bil,pw});TOKEN=j.token;ROLE=j.role;MYBIL=j.bil||null;simpanSesi();$('login').hidden=true;scrollTo(0,0);if(ROLE==='staf')location.hash='';route()}
+ catch(e){E.textContent=e.message}finally{$('lBtn').disabled=false;$('lBtn').textContent='Log masuk'}};
+async function muatNama(){if(!API)return;try{const j=await api('senarai');if(j.staf&&j.staf.length){STAF=j.staf;isiNama()}}catch(e){}}
+window.addEventListener('hashchange',()=>{if(ROLE)route()});
+setInterval(()=>{if(TOKEN&&!document.hidden&&!$('modal').classList.contains('on')&&!($('fProf')&&$('fProf').dataset.dirty))api('data').catch(()=>{})},60000);
+document.addEventListener('visibilitychange',()=>{if(TOKEN&&!document.hidden)api('data').catch(()=>{})});
+(async()=>{isiNama();let s=null;try{s=JSON.parse(sessionStorage.getItem('cp-sesi')||'null')}catch(e){}
+ if(s&&s.TOKEN&&API){TOKEN=s.TOKEN;ROLE=s.ROLE;MYBIL=s.MYBIL;$('login').hidden=true;note('Memuatkan rekod…');route();try{await api('data')}catch(e){if(TOKEN)toast(e.message)}return}
+ showLogin();muatNama()})();
+}
+</script>
+</body>
+</html>
