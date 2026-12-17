@@ -115,6 +115,7 @@ function handle_(q) {
 
   if (u.r === 'staf') {
     if (a === 'mohon') return kunci_(() => { const id = mohon_(u.b, q); return { id: id, data: data_(u) }; });
+    if (a === 'claim') return kunci_(() => { const ids = claim_(u.b, q); return { ids: ids, data: data_(u) }; });
     if (a === 'batal') return kunci_(() => { batal_(u.b, String(q.id)); return { data: data_(u) }; });
     if (a === 'profil') return kunci_(() => { profil_(u.b, q.prof || {}); return { data: data_(u) }; });
     if (a === 'tukarPin') return kunci_(() => {
@@ -223,10 +224,31 @@ function mohon_(bil, q) {
   return r.id;
 }
 
+/* Claim kerja lebih masa oleh staf: direkod dengan status Menunggu, tidak dikira dalam baki sehingga diluluskan admin */
+function claim_(bil, q) {
+  const rows = (Array.isArray(q.rows) ? q.rows : []).slice(0, 15);
+  if (!rows.length) throw ralat_('Isi sekurang-kurangnya satu baris.');
+  const semua = bacaRekod_(), today = HARI_INI_(), baru = [];
+  rows.forEach((x, i) => {
+    const tarikh = String(x.tarikh || ''), akt = String(x.akt || '').trim().slice(0, 200);
+    const a = hm_(x.dari), b = hm_(x.hingga);
+    if (!valid_(tarikh)) throw ralat_('Baris ' + (i + 1) + ': tarikh tidak sah.');
+    if (tarikh > today) throw ralat_('Baris ' + (i + 1) + ': tarikh tidak boleh pada masa hadapan.');
+    if (!akt) throw ralat_('Baris ' + (i + 1) + ': masukkan aktiviti.');
+    if (a == null || b == null) throw ralat_('Baris ' + (i + 1) + ': masukkan masa dari dan hingga.');
+    let d = b - a; if (d <= 0) d += 1440;
+    const lain = semua.concat(baru).filter(r => r.bil === bil && r.jenis === 'jam' && r.tarikh === tarikh && stOf_(r) !== 'Tidak diluluskan' && r.mula);
+    if (lain.some(r => { const p = hm_(r.mula), e = p + otMin_(r); return a < e && p < a + d; })) throw ralat_('Baris ' + (i + 1) + ': bertindih dengan kerja lebih masa yang sudah direkod.');
+    baru.push({ id: Utilities.getUuid().slice(0, 12), bil: bil, jenis: 'jam', tarikh: tarikh, mula: x.dari, tamat: x.hingga, minit: d, cat: akt, status: 'Menunggu', tarikhKeputusan: '', dariStaf: 'web', dicipta: sekarang_() });
+  });
+  baru.forEach(simpanRekod_);
+  return baru.map(r => r.id);
+}
+
 function batal_(bil, id) {
   const r = bacaRekod_().find(x => x.id === id);
   if (!r || r.bil !== bil) throw ralat_('Permohonan tidak dijumpai.');
-  if (r.jenis !== 'guna' || stOf_(r) !== 'Menunggu' || !r.dariStaf) throw ralat_('Hanya permohonan yang masih menunggu keputusan boleh dibatalkan.');
+  if (stOf_(r) !== 'Menunggu' || !r.dariStaf) throw ralat_('Hanya permohonan atau claim yang masih menunggu keputusan boleh dibatalkan.');
   padamRekod_(id);
 }
 
@@ -243,7 +265,8 @@ function bersih_(r) {
   const o = { id: String(r.id).slice(0, 40), bil: bil, jenis: r.jenis === 'jam' ? 'jam' : 'guna', dicipta: String(r.dicipta || sekarang_()) };
   if (o.jenis === 'jam') {
     if (!valid_(r.tarikh)) throw ralat_('Tarikh tidak sah.');
-    Object.assign(o, { tarikh: r.tarikh, mula: r.mula || '', tamat: r.tamat || '', minit: Math.round(Number(r.minit) || 0), cat: String(r.cat || '').slice(0, 200) });
+    Object.assign(o, { tarikh: r.tarikh, mula: r.mula || '', tamat: r.tamat || '', minit: Math.round(Number(r.minit) || 0), cat: String(r.cat || '').slice(0, 200),
+      status: ['Menunggu', 'Diluluskan', 'Tidak diluluskan'].indexOf(r.status) >= 0 ? r.status : '', tarikhKeputusan: r.tarikhKeputusan || '', dariStaf: r.dariStaf || '' });
   } else {
     Object.assign(o, {
       tarikhMohon: valid_(r.tarikhMohon) ? r.tarikhMohon : HARI_INI_(),
@@ -278,7 +301,7 @@ function baris_(nama) {
 function bacaRekod_() {
   return baris_('Rekod').rows.filter(o => o.id).map(o => {
     const r = { id: o.id, bil: Number(o.bil), jenis: o.jenis, dicipta: o.dicipta };
-    if (o.jenis === 'jam') Object.assign(r, { tarikh: o.tarikh, mula: o.mula, tamat: o.tamat, minit: Number(o.minit) || 0, cat: o.catatan });
+    if (o.jenis === 'jam') Object.assign(r, { tarikh: o.tarikh, mula: o.mula, tamat: o.tamat, minit: Number(o.minit) || 0, cat: o.catatan, status: o.status || '', tarikhKeputusan: o.tarikhKeputusan, dariStaf: o.dariStaf });
     else {
       let slot = [], prof = null;
       try { slot = JSON.parse(o.slot || '[]'); } catch (e) {}
@@ -297,8 +320,8 @@ function keBaris_(r) {
     mula: guna ? '' : r.mula, tamat: guna ? '' : r.tamat,
     minit: String(guna ? (r.slot || []).reduce((a, s) => a + s.minit, 0) : r.minit),
     catatan: guna ? '' : r.cat, tarikhMohon: guna ? r.tarikhMohon : '', slot: guna ? JSON.stringify(r.slot || []) : '',
-    ruj: guna ? r.ruj : '', status: guna ? r.status : '', tarikhKeputusan: guna ? r.tarikhKeputusan : '',
-    dariStaf: guna ? r.dariStaf : '', profil: guna && r.prof ? JSON.stringify(r.prof) : '', dicipta: r.dicipta
+    ruj: guna ? r.ruj : '', status: r.status || '', tarikhKeputusan: r.tarikhKeputusan || '',
+    dariStaf: r.dariStaf || '', profil: guna && r.prof ? JSON.stringify(r.prof) : '', dicipta: r.dicipta
   };
   return H_REKOD.map(k => o[k] == null ? '' : String(o[k]));
 }
@@ -364,7 +387,7 @@ function stOf_(r) { return r.status || 'Diluluskan'; }
 
 function compute_(bil, recs) {
   const bulan = SET_().bulan, today = HARI_INI_();
-  const lots = recs.filter(r => r.bil === bil && r.jenis === 'jam').map(r => ({ r: r, luput: addM_(r.tarikh, bulan), baki: otMin_(r) }))
+  const lots = recs.filter(r => r.bil === bil && r.jenis === 'jam' && stOf_(r) === 'Diluluskan').map(r => ({ r: r, luput: addM_(r.tarikh, bulan), baki: otMin_(r) }))
     .sort((a, b) => a.r.tarikh.localeCompare(b.r.tarikh) || a.r.id.localeCompare(b.r.id));
   const uses = recs.filter(r => r.bil === bil && r.jenis === 'guna' && stOf_(r) !== 'Tidak diluluskan')
     .sort((a, b) => (a.tarikhMohon || '').localeCompare(b.tarikhMohon || '') || a.id.localeCompare(b.id));

@@ -156,7 +156,7 @@ const stOf=r=>r.status||'Diluluskan';
 
 /* Baki: setiap rekod kerja lebih masa ialah satu lot dengan tarikh luput sendiri; penggunaan (menunggu + diluluskan) ditolak FIFO */
 function compute(bil,recs,asOf){recs=recs||REC;asOf=asOf||'9999-12-31';
- const lots=recs.filter(r=>r.bil===bil&&r.jenis==='jam').map(r=>({r,luput:addM(r.tarikh,SET.bulan),baki:otMin(r)})).sort((a,b)=>a.r.tarikh.localeCompare(b.r.tarikh)||a.r.id.localeCompare(b.r.id));
+ const lots=recs.filter(r=>r.bil===bil&&r.jenis==='jam'&&stOf(r)==='Diluluskan').map(r=>({r,luput:addM(r.tarikh,SET.bulan),baki:otMin(r)})).sort((a,b)=>a.r.tarikh.localeCompare(b.r.tarikh)||a.r.id.localeCompare(b.r.id));
  const uses=recs.filter(r=>r.bil===bil&&r.jenis==='guna'&&stOf(r)!=='Tidak diluluskan'&&(r.tarikhMohon||r.tarikh)<=asOf).sort((a,b)=>(a.tarikhMohon||a.tarikh).localeCompare(b.tarikhMohon||b.tarikh)||a.id.localeCompare(b.id));
  const fail=[];
  for(const u of uses){const snap=lots.map(l=>l.baki);let bad=false;
@@ -165,7 +165,7 @@ function compute(bil,recs,asOf){recs=recs||REC;asOf=asOf||'9999-12-31';
   if(bad){lots.forEach((l,i)=>l.baki=snap[i]);fail.push(u)}}
  let aktif=0,luput=0,near=0,next=null,total=0;
  for(const l of lots){total+=otMin(l.r);const d=days(TODAY,l.luput);l.d=d;if(l.baki<=0)l.st='Habis';else if(d<0){l.st='Luput';luput+=l.baki}else{aktif+=l.baki;if(d<=30){near+=l.baki;l.st='Hampir luput'}else l.st='Aktif';if(!next||l.luput<next)next=l.luput}}
- return{lots,uses,fail,aktif,luput,near,next,total,guna:uses.filter(u=>!fail.includes(u)).reduce((s,u)=>s+useMin(u),0),pending:uses.filter(u=>stOf(u)==='Menunggu').length}}
+ return{lots,uses,fail,aktif,luput,near,next,total,guna:uses.filter(u=>!fail.includes(u)).reduce((s,u)=>s+useMin(u),0),pending:uses.filter(u=>stOf(u)==='Menunggu').length+recs.filter(r=>r.bil===bil&&r.jenis==='jam'&&stOf(r)==='Menunggu').length}}
 
 /* ===== Paparan ===== */
 const HDR=[document.querySelector('header h1').textContent,document.querySelector('header p').innerHTML];
@@ -181,8 +181,8 @@ function render(){if(ROLE==='staf'||PREVIEW!=null){renderStaf();return}renderMoh
  if(cur!=null&&$('modal').classList.contains('on')&&$('mb').dataset.k==='staf')detail()}
 const STC={Menunggu:'y',Diluluskan:'g','Tidak diluluskan':'r'};
 function renderRec(){const fs=$('fS').value,fj=$('fJ').value,fst=$('fSt').value;
- const list=REC.filter(r=>(!fs||r.bil===+fs)&&(!fj||r.jenis===fj)&&(!fst||(r.jenis==='guna'&&stOf(r)===fst))).sort((a,b)=>(b.tarikhMohon||b.tarikh).localeCompare(a.tarikhMohon||a.tarikh)||(b.dicipta||'').localeCompare(a.dicipta||''));
- $('rec').innerHTML=list.map(r=>{if(r.jenis==='jam')return`<div class="rc"><div class="top"><span class="tag">${r.bil}</span><span><b>${esc(NAMA(r.bil))}</b><br><small class="note" style="margin:0">Kerja lebih masa · ${fd(r.tarikh)} (${HARI[pd(r.tarikh).getDay()].toLowerCase()})${r.mula?' · '+t12(r.mula)+' – '+t12(r.tamat):''}${r.cat?' · '+esc(r.cat):''}</small></span><b style="color:var(--g)">+${jm(otMin(r))}</b></div><div class="act"><button class="btn s" data-del="${esc(r.id)}">Padam</button></div></div>`;
+ const list=REC.filter(r=>(!fs||r.bil===+fs)&&(!fj||r.jenis===fj)&&(!fst||stOf(r)===fst)).sort((a,b)=>(b.tarikhMohon||b.tarikh).localeCompare(a.tarikhMohon||a.tarikh)||(b.dicipta||'').localeCompare(a.dicipta||''));
+ $('rec').innerHTML=list.map(r=>{if(r.jenis==='jam')return`<div class="rc"><div class="top"><span class="tag">${r.bil}</span><span><b>${esc(NAMA(r.bil))}</b><br><small class="note" style="margin:0">Kerja lebih masa · ${fd(r.tarikh)} (${HARI[pd(r.tarikh).getDay()].toLowerCase()})${r.mula?' · '+t12(r.mula)+' – '+t12(r.tamat):''}${r.cat?' · '+esc(r.cat):''}</small></span><span style="text-align:right"><b style="color:var(--g)">+${jm(otMin(r))}</b>${r.status&&r.status!=='Diluluskan'||r.dariStaf?`<br><span class="chip ${STC[stOf(r)]}">${r.dariStaf&&stOf(r)==='Menunggu'?'Claim staf · Menunggu':stOf(r)}</span>`:''}</span></div><div class="act">${stOf(r)==='Menunggu'?`<button class="btn s g" data-st="Diluluskan" data-id="${esc(r.id)}">Luluskan claim</button><button class="btn s d" data-st="Tidak diluluskan" data-id="${esc(r.id)}">Tidak diluluskan</button>`:r.dariStaf?`<button class="btn s" data-st="Menunggu" data-id="${esc(r.id)}">Kembali ke menunggu</button>`:''}<button class="btn s" data-del="${esc(r.id)}">Padam</button></div></div>`;
   const st=stOf(r),c=compute(r.bil),failed=c.fail.includes(r);
   return`<div class="rc"><div class="top"><span class="tag">${r.bil}</span><span><b>${esc(NAMA(r.bil))}</b><br><small class="note" style="margin:0">Permohonan cuti gantian · dimohon ${fd(r.tarikhMohon||r.tarikh)}${r.ruj?' · e-Cuti '+esc(r.ruj):''}</small></span><span style="text-align:right"><b>${jm(useMin(r))}</b><br><span class="chip ${STC[st]}">${st}</span></span></div>
   <div style="overflow-x:auto"><table><thead><tr><th>Tarikh</th><th>Hari</th><th>Masa</th><th>Jumlah</th></tr></thead><tbody>${slotsOf(r).map(s=>`<tr><td>${dmy(s.tarikh)}</td><td>${HARI[pd(s.tarikh).getDay()]}</td><td>${s.mula?t12(s.mula)+' – '+t12(s.tamat):'Sehari penuh'}</td><td>${jm(s.minit)}</td></tr>`).join('')}</tbody></table></div>
@@ -238,7 +238,8 @@ async function del(id){const r=REC.find(x=>x.id===id);if(!r)return;
  if(r.jenis==='jam'){const rest=REC.filter(x=>x.id!==id);if(compute(r.bil,rest).fail.length>compute(r.bil).fail.length)return toast('Tidak boleh padam: jam ini sedang digunakan oleh permohonan cuti.')}
  try{await api('padam',{id});toast('Rekod dipadam.')}catch(e){toast('Gagal padam: '+e.message)}}
 async function setStatus(id,st){const r={...REC.find(x=>x.id===id)};const old=stOf(r);r.status=st;r.tarikhKeputusan=st==='Menunggu'?'':TODAY;
- if(old==='Tidak diluluskan'&&st!=='Tidak diluluskan'){const t=compute(r.bil,REC.map(x=>x.id===id?r:x));if(t.fail.some(u=>u.id===id))return toast('Baki tidak mencukupi untuk mengaktifkan semula permohonan ini.')}
+ if(r.jenis==='jam'&&st!=='Diluluskan'&&old==='Diluluskan'){const t=compute(r.bil,REC.map(x=>x.id===id?r:x));if(t.fail.length>compute(r.bil).fail.length)return toast('Tidak boleh: jam ini sedang digunakan oleh permohonan cuti.')}
+ if(r.jenis==='guna'&&old==='Tidak diluluskan'&&st!=='Tidak diluluskan'){const t=compute(r.bil,REC.map(x=>x.id===id?r:x));if(t.fail.some(u=>u.id===id))return toast('Baki tidak mencukupi untuk mengaktifkan semula permohonan ini.')}
  if(await put(r))toast('Status: '+st)}
 
 /* ===== PDF borang ===== */
@@ -332,14 +333,19 @@ function staffSum(){const bil=MYBIL,c=compute(bil);return{bil,nama:NAMA(bil),akt
 let CROWS=[],cInit=false;const BLN=['JANUARI','FEBRUARI','MAC','APRIL','MEI','JUN','JULAI','OGOS','SEPTEMBER','OKTOBER','NOVEMBER','DISEMBER'];
 const cMin=r=>{const a=hm(r.dari),b=hm(r.hingga);if(a==null||b==null)return null;let d=b-a;if(d<=0)d+=1440;return d};
 const namaPenuh=b=>{try{return(JSON.parse(localStorage.getItem('cp-nama')||'{}'))[b]||''}catch(e){return''}};
-function initClaim(){const sel=$('cS'),v=sel.value;sel.innerHTML=STAF.map(([b,n])=>`<option value="${b}">${b} · ${esc(n)}</option>`).join('');if(v)sel.value=v;
+const CLAIM_HTML=$('pClaim').innerHTML;
+function claimRowsHtml(){return`<h3>Butiran kerja</h3><div id="cRows"></div><button type="button" class="btn s" data-x="cAdd" style="margin-top:8px">+ Tambah baris</button><div class="calc" id="cCalc"></div><span class="err" id="cErr"></span>`}
+function formClaimStaf(){$('pClaim').innerHTML='';cInit=false;CROWS=[{tarikh:'',akt:'',dari:'',hingga:''}];
+ open('claim',`<div class="mh"><h2>Borang Claim kerja lebih masa</h2><button class="btn s" data-a="close" aria-label="Tutup">✕</button></div><form class="bd" id="fClaim"><div class="grid"><input type="hidden" id="cS" value="${MYBIL}"><label>Bulan &amp; tahun<input type="month" id="cB" value="${TODAY.slice(0,7)}" max="${TODAY.slice(0,7)}"></label><label>Nama penuh di borang<input id="cN" value="${esc(namaPenuh(MYBIL))}" placeholder="cth. ZUHAIRI BIN MOHD DAUD"></label></div>
+ ${claimRowsHtml()}<p class="note">Claim dihantar kepada Kerani Cuti. Jam hanya ditambah ke baki selepas diluluskan. Borang PDF disimpan secara automatik untuk ditandatangan.</p><div class="bar" style="margin-top:12px"><button class="btn p" type="submit">Hantar claim &amp; jana borang</button><button class="btn" type="button" data-a="close">Batal</button></div></form>`);drawClaim()}
+function initClaim(){if(!$('pClaim').querySelector('#cS')){$('pClaim').innerHTML=CLAIM_HTML;cInit=false}const sel=$('cS'),v=sel.value;sel.innerHTML=STAF.map(([b,n])=>`<option value="${b}">${b} · ${esc(n)}</option>`).join('');if(v)sel.value=v;
  if(!cInit){cInit=true;$('cB').value=TODAY.slice(0,7);CROWS=[{tarikh:'',akt:'',dari:'',hingga:''}];$('cN').value=namaPenuh(+sel.value);drawClaim()}else cCalc();cAda()}
 function drawClaim(){$('cRows').innerHTML=CROWS.map((r,i)=>`<div class="slot cslot" data-ci="${i}"><label>Tarikh<input type="date" data-c="tarikh" value="${r.tarikh}"></label><label>Aktiviti<input data-c="akt" value="${esc(r.akt)}" placeholder="cth. Persediaan konvokesyen"></label><label>Dari<input type="time" data-c="dari" value="${r.dari}"></label><label>Hingga<input type="time" data-c="hingga" value="${r.hingga}"></label><span class="tot">${cMin(r)!=null?jm(cMin(r)):'–'}${CROWS.length>1?` <button type="button" class="btn s" data-x="cRm" data-i="${i}" aria-label="Buang baris">✕</button>`:''}</span></div>`).join('');cCalc()}
-function cBefore(bil,ex){return compute(bil,REC.filter(r=>!ex||!ex.includes(r.id))).aktif}
+function cBefore(bil,ex){if(ROLE==='staf')ex=null;return compute(bil,REC.filter(r=>!ex||!ex.includes(r.id))).aktif}
 function cCalc(){if(!$('cCalc'))return;const bil=+$('cS').value;const tot=CROWS.reduce((a,r)=>a+(cMin(r)||0),0);const bef=cBefore(bil);
  $('cCalc').innerHTML=`<div><span>Jumlah jam/minit yang dituntut</span><b>${jm(tot)}</b></div><div><span>Baki jam/minit dahulu</span><b>${jm(bef)}</b></div><div><span>Baki jam/minit terkini</span><b>${jm(bef+tot)}</b></div>`}
-function cBulanRecs(bil,ym){return REC.filter(r=>r.bil===bil&&r.jenis==='jam'&&r.tarikh.slice(0,7)===ym).sort((a,b)=>a.tarikh.localeCompare(b.tarikh)||(a.mula||'').localeCompare(b.mula||''))}
-function cAda(){const bil=+$('cS').value,ym=$('cB').value;const L=cBulanRecs(bil,ym);
+function cBulanRecs(bil,ym){return REC.filter(r=>r.bil===bil&&r.jenis==='jam'&&stOf(r)!=='Tidak diluluskan'&&r.tarikh.slice(0,7)===ym).sort((a,b)=>a.tarikh.localeCompare(b.tarikh)||(a.mula||'').localeCompare(b.mula||''))}
+function cAda(){if(!$('cAda'))return;const bil=+$('cS').value,ym=$('cB').value;const L=cBulanRecs(bil,ym);
  $('cAda').innerHTML=L.length?`<ul class="hist">${L.map(r=>`<li><span><b>+${jm(otMin(r))}</b> ${fd(r.tarikh)}${r.mula?' ('+t12(r.mula)+' – '+t12(r.tamat)+')':''}<small>${esc(r.cat||'')}</small></span></li>`).join('')}</ul><button class="btn s" data-x="cPdf">Jana semula borang bulan ini</button>`:'<p class="note">Belum ada kerja lebih masa direkod untuk staf ini pada bulan ini.</p>'}
 function claimPdf(bil,ym,recs,before){const J=window.jspdf;if(!J||!J.jsPDF)return toast('PDF tidak dapat dimuatkan.');
  const doc=new J.jsPDF({unit:'mm',format:'a4'});const W=210;let y=18;doc.setFont('helvetica','bold');doc.setFontSize(11);
@@ -364,7 +370,7 @@ function claimPdf(bil,ym,recs,before){const J=window.jspdf;if(!J||!J.jsPDF)retur
  save('Rekod_Kerja_Lebih_Masa_'+bil+'_'+NAMA(bil).replace(/\W+/g,'_')+'_'+ym+'.pdf',new Uint8Array(doc.output('arraybuffer')))}
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.c){const i=+t.closest('[data-ci]').dataset.ci;CROWS[i][t.dataset.c]=t.value;const r=CROWS[i];t.closest('[data-ci]').querySelector('.tot').firstChild.textContent=cMin(r)!=null?jm(cMin(r)):'–';cCalc()}
  if(t.id==='cN'){try{const m=JSON.parse(localStorage.getItem('cp-nama')||'{}');m[$('cS').value]=t.value.trim();localStorage.setItem('cp-nama',JSON.stringify(m))}catch(x){}}});
-document.addEventListener('change',e=>{if(e.target.id==='cS'){$('cN').value=namaPenuh(+e.target.value);cCalc();cAda()}if(e.target.id==='cB')cAda()});
+document.addEventListener('change',e=>{if(e.target.id==='cS'){$('cN').value=namaPenuh(+e.target.value);cCalc();cAda()}if(e.target.id==='cB'){cAda();cCalc()}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='fClaim')return;e.preventDefault();const E=$('cErr');E.textContent='';const bil=+$('cS').value,ym=$('cB').value;
  if(!/^\d{4}-\d\d$/.test(ym))return E.textContent='Pilih bulan dan tahun.';
  const rows=CROWS.filter(r=>r.tarikh||r.akt||r.dari||r.hingga);if(!rows.length)return E.textContent='Isi sekurang-kurangnya satu baris.';
@@ -372,6 +378,9 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='fClaim')return;e.
   if(!r.akt.trim())return E.textContent='Baris '+(i+1)+': masukkan aktiviti.';if(cMin(r)==null)return E.textContent='Baris '+(i+1)+': masukkan masa dari dan hingga.';
   const a=hm(r.dari),d=cMin(r);if(REC.some(x=>x.bil===bil&&x.jenis==='jam'&&x.tarikh===r.tarikh&&(!x.mula||(()=>{const p=hm(x.mula),q=p+otMin(x);return a<q&&p<a+d})())))return E.textContent='Baris '+(i+1)+': bertindih dengan kerja lebih masa yang sudah direkod.'}
  const btn=e.target.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Menyimpan…';
+ if(ROLE==='staf'){const before=staffSum().aktif;try{const j=await api('claim',{rows:rows.map(r=>({tarikh:r.tarikh,akt:r.akt.trim(),dari:r.dari,hingga:r.hingga}))});close();
+   const L=REC.filter(r=>(j.ids||[]).includes(r.id)).sort((a,b)=>a.tarikh.localeCompare(b.tarikh));if(L.length)claimPdf(bil,ym,L,before);toast('Claim '+jm(L.reduce((a,r)=>a+otMin(r),0))+' dihantar kepada Kerani Cuti. Borang PDF sedang disimpan.')}
+  catch(x){E.textContent=x.message;btn.disabled=false;btn.textContent='Hantar claim & jana borang'}return}
  const before=cBefore(bil),saved=[];
  try{for(const r of rows){const rec={bil,jenis:'jam',tarikh:r.tarikh,mula:r.dari,tamat:r.hingga,minit:cMin(r),cat:r.akt.trim()};if(!(await put(rec)))throw 0;saved.push(rec)}}catch(x){}
  btn.disabled=false;btn.textContent='Simpan & jana borang';
@@ -392,6 +401,8 @@ const ACT={
  borang(b){pdf(b.dataset.id)},
  cAdd(){if(CROWS.length<15){CROWS.push({tarikh:'',akt:'',dari:'',hingga:''});drawClaim()}},
  cRm(b){CROWS.splice(+b.dataset.i,1);drawClaim()},
+ sPdf(b){const ym=b.dataset.ym;const L=cBulanRecs(MYBIL,ym);if(!L.length)return;const ids=L.map(r=>r.id);claimPdf(MYBIL,ym,L,compute(MYBIL,REC.filter(r=>!ids.includes(r.id))).aktif)},
+ newClaim(){formClaimStaf()},
  cPdf(){const bil=+$('cS').value,ym=$('cB').value;const L=cBulanRecs(bil,ym);if(!L.length)return;const ids=L.map(r=>r.id);claimPdf(bil,ym,L,cBefore(bil,ids))}};
 
 /* ===== Paparan staf ===== */
@@ -406,9 +417,11 @@ function renderStaf0(){const box=$('pStaf');const sm=staffSum(),c=sm.c;
  const P=PROFIL[sm.bil]||{};
  box.innerHTML=`<div class="big"><div><small>Baki anda</small><b>${jm(sm.aktif)}</b></div><div><small>Hampir luput (30 hari)</small><b style="color:var(--y)">${jm(sm.near)}</b></div><div><small>Telah luput</small><b style="color:var(--r)">${jm(sm.luput)}</b></div></div>
  ${sm.next?`<p class="note">Jam paling awal luput pada <b>${fd(sm.next)}</b>.</p>`:''}
- <button class="btn p" data-a="newMohon">+ Permohonan cuti gantian</button>
+ <div class="bar"><button class="btn p" data-a="newMohon">+ Permohonan cuti gantian</button><button class="btn" data-x="newClaim">+ Borang Claim</button></div>
  <h2 class="h2">Permohonan saya</h2>${mohon.map(r=>{const st=c.fail.includes(r)?'Baki tak cukup':stOf(r);return`<div class="rc"><div class="top"><span><b>${jm(useMin(r))}</b><br><small class="note" style="margin:0">${esc(slotTxt(slotsOf(r)))}</small><br><small class="note" style="margin:0">Dimohon ${fd(r.tarikhMohon)}${r.tarikhKeputusan?' · keputusan '+fd(r.tarikhKeputusan):''}</small></span><span class="chip ${cls[st]||'x'}">${esc(st==='Menunggu'?'Menunggu kelulusan':st)}</span></div><div class="act"><button class="btn s" data-x="borang" data-id="${esc(r.id)}">Borang PDF</button>${st==='Menunggu'&&r.dariStaf?`<button class="btn s" data-x="batal" data-id="${esc(r.id)}">Batal permohonan</button>`:''}</div></div>`}).join('')||'<p class="note">Belum ada permohonan.</p>'}
- <h2 class="h2">Jam kerja lebih masa</h2><ul class="hist">${c.lots.slice().reverse().map(l=>`<li><span><b>+${jm(otMin(l.r))}</b> ${fd(l.r.tarikh)}${l.r.mula?' ('+t12(l.r.mula)+' – '+t12(l.r.tamat)+')':''}<small>Luput ${fd(l.luput)} · baki ${jm(l.baki)}${l.r.cat?' · '+esc(l.r.cat):''}</small></span><span class="chip ${cls[l.st]||'x'}">${esc(l.st)}</span></li>`).join('')||'<li class="note">Belum ada rekod.</li>'}</ul>
+ <h2 class="h2">Claim kerja lebih masa</h2>${(()=>{const J=REC.filter(r=>r.jenis==='jam').sort((a,b)=>b.tarikh.localeCompare(a.tarikh)||(b.mula||'').localeCompare(a.mula||''));if(!J.length)return'<p class="note">Belum ada claim.</p>';
+  const yms=[...new Set(J.map(r=>r.tarikh.slice(0,7)))];return yms.map(ym=>{const[yy,mm]=ym.split('-');return`<h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">${BL[+mm-1]} ${yy}<button class="btn s" data-x="sPdf" data-ym="${ym}">Borang PDF</button></h3><ul class="hist">${J.filter(r=>r.tarikh.slice(0,7)===ym).map(r=>{const l=c.lots.find(x=>x.r.id===r.id);const st=l?l.st:stOf(r)==='Menunggu'?'Menunggu kelulusan':stOf(r);
+   return`<li><span><b>+${jm(otMin(r))}</b> ${fd(r.tarikh)}${r.mula?' ('+t12(r.mula)+' – '+t12(r.tamat)+')':''}<small>${l?'Luput '+fd(l.luput)+' · baki '+jm(l.baki):''}${r.cat?(l?' · ':'')+esc(r.cat):''}</small>${stOf(r)==='Menunggu'&&r.dariStaf?`<button class="btn s" data-x="batal" data-id="${esc(r.id)}" style="margin-top:4px">Batal claim</button>`:''}</span><span class="chip ${cls[st]||(st==='Menunggu kelulusan'?'y':'x')}">${esc(st)}</span></li>`}).join('')}</ul>`}).join('')})()}
  <h2 class="h2">Maklumat saya</h2><form id="fProf" class="rc"><div class="grid"><label class="w">Alamat tetap<textarea id="pfAlamat" rows="2">${esc(P.alamat||'')}</textarea></label><label>No. telefon<input id="pfTel" type="tel" inputmode="tel" value="${esc(P.tel||'')}"></label><label>Jawatan<input id="pfJaw" value="${esc(P.jawatan||'')}"></label><label class="w">Alamat semasa cuti<textarea id="pfCuti" rows="2">${esc(P.cuti||'')}</textarea></label></div><div class="act"><button class="btn s p" type="submit">Simpan maklumat</button><small class="note" style="margin:0">Maklumat ini diisi ke dalam borang PDF.</small></div></form>
  <details><summary>Tukar kata laluan</summary><form id="fPw" class="rc"><div class="grid"><label>Kata laluan semasa<input id="pwLama" type="password" autocomplete="current-password"></label><label>Kata laluan baharu<input id="pwBaru" type="password" autocomplete="new-password"></label></div><div class="act"><button class="btn s p" type="submit">Tukar</button></div></form></details>
  <p class="note store"></p><p class="note">Rekod kerja lebih masa dan keputusan permohonan hanya boleh diubah oleh Kerani Cuti.</p>`;
@@ -430,7 +443,7 @@ function isiNama(){const sel=$('lNama'),v=sel.value;sel.innerHTML='<option value
 function showLogin(msg){$('login').hidden=false;$('fApi').hidden=!!API;$('lMain').hidden=!API;if(!API)return;
  $('tStaf').className='btn'+(LMODE==='staf'?' p':'');$('tAdmin').className='btn'+(LMODE==='admin'?' p':'');$('lNamaW').hidden=LMODE!=='staf';
  $('loginNote').textContent=LMODE==='staf'?'Kata laluan staf diberikan oleh Kerani Cuti.':'Log masuk Kerani Cuti (admin).';$('lPin').value='';$('lErr').textContent=msg||'';isiNama()}
-function keluar(msg){TOKEN=null;ROLE=null;MYBIL=null;REC=[];try{sessionStorage.removeItem('cp-sesi')}catch(e){}close();showLogin(msg)}
+function keluar(msg){TOKEN=null;ROLE=null;MYBIL=null;REC=[];try{sessionStorage.removeItem('cp-sesi')}catch(e){}close();$('mb').innerHTML='';showLogin(msg)}
 $('tStaf').onclick=()=>{LMODE='staf';showLogin()};$('tAdmin').onclick=()=>{LMODE='admin';showLogin()};
 $('keluar').onclick=()=>keluar();
 $('fApi').onsubmit=async ev=>{ev.preventDefault();const u=$('apiUrl').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u))return toast('URL mesti bermula https://script.google.com/macros/s/ dan berakhir /exec');
