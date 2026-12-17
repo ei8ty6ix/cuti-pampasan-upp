@@ -245,9 +245,13 @@ async function setStatus(id,st){const r={...REC.find(x=>x.id===id)};const old=st
 /* ===== PDF borang ===== */
 function pdf(id){const r=REC.find(x=>x.id===id);const t=r.tarikhMohon||r.tarikh;
  return borangPdf({bil:r.bil,t,sl:slotsOf(r),before:compute(r.bil,REC.filter(x=>x.id!==id),t).aktif,req:useMin(r),st:stOf(r),tk:r.tarikhKeputusan,pr:r.prof||PROFIL[r.bil]})}
+/* Logo USM APEX untuk borang PDF */
+let LOGO=null;fetch('logo.png').then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;const f=new FileReader();f.onload=()=>LOGO=f.result;f.readAsDataURL(b)}).catch(()=>{});
+function kepala(doc,lines,y,bold){const W=210;let cx=W/2;if(LOGO){try{doc.addImage(LOGO,'PNG',15,y-6,50,12.1);cx=132}catch(e){}}
+ doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(lines.length>3?10:11);lines.forEach(l=>{doc.text(l,cx,y,{align:'center'});y+=5.2});return Math.max(y,LOGO?y-5.2*lines.length+12:y)}
 function borangPdf({bil,t,sl,before,req,st,tk,pr}){const J=window.jspdf;if(!J||!J.jsPDF){toast('PDF tidak dapat dimuatkan.');return false}const r={bil};
  const doc=new J.jsPDF({unit:'mm',format:'a4'});const W=210;let y=20;
- doc.setFont('helvetica','normal');doc.setFontSize(11);['SEKSYEN PENGAMBILAN PELAJAR','BAHAGIAN PENGURUSAN AKADEMIK','JABATAN PENDAFTAR','UNIVERSITI SAINS MALAYSIA'].forEach(l=>{doc.text(l,W/2,y,{align:'center'});y+=5.5});
+ y=kepala(doc,['SEKSYEN PENGAMBILAN PELAJAR','BAHAGIAN PENGURUSAN AKADEMIK','JABATAN PENDAFTAR','UNIVERSITI SAINS MALAYSIA'],y,false)+1;doc.setFontSize(11);doc.setFont('helvetica','normal');
  doc.line(15,y,195,y);y+=10;doc.setFont('helvetica','bold');doc.text('BORANG PERMOHONAN CUTI GANTIAN',W/2,y,{align:'center'});y+=10;doc.setFont('helvetica','normal');doc.setFontSize(10);
  const row=(k,v)=>{doc.text(k,20,y);doc.text(': '+v,70,y);doc.line(72,y+1,190,y+1);y+=9};
  const P=pr||{};const rowL=(k,v)=>{const ls=v?doc.splitTextToSize(String(v).toUpperCase(),116):[''];doc.text(k,20,y);ls.forEach((l,i)=>{doc.text((i?'  ':': ')+l,70,y);doc.line(72,y+1,190,y+1);y+=(i<ls.length-1?6:9)})};
@@ -348,8 +352,7 @@ function cBulanRecs(bil,ym){return REC.filter(r=>r.bil===bil&&r.jenis==='jam'&&s
 function cAda(){if(!$('cAda'))return;const bil=+$('cS').value,ym=$('cB').value;const L=cBulanRecs(bil,ym);
  $('cAda').innerHTML=L.length?`<ul class="hist">${L.map(r=>`<li><span><b>+${jm(otMin(r))}</b> ${fd(r.tarikh)}${r.mula?' ('+t12(r.mula)+' – '+t12(r.tamat)+')':''}<small>${esc(r.cat||'')}</small></span></li>`).join('')}</ul><button class="btn s" data-x="cPdf">Jana semula borang bulan ini</button>`:'<p class="note">Belum ada kerja lebih masa direkod untuk staf ini pada bulan ini.</p>'}
 function claimPdf(bil,ym,recs,before){const J=window.jspdf;if(!J||!J.jsPDF)return toast('PDF tidak dapat dimuatkan.');
- const doc=new J.jsPDF({unit:'mm',format:'a4'});const W=210;let y=18;doc.setFont('helvetica','bold');doc.setFontSize(11);
- ['SEKSYEN PENGAMBILAN PELAJAR','BAHAGIAN PENGURUSAN AKADEMIK, JABATAN PENDAFTAR','UNIVERSITI SAINS MALAYSIA'].forEach(l=>{doc.text(l,W/2,y,{align:'center'});y+=5.5});
+ const doc=new J.jsPDF({unit:'mm',format:'a4'});const W=210;let y=18;y=kepala(doc,['SEKSYEN PENGAMBILAN PELAJAR','BAHAGIAN PENGURUSAN AKADEMIK, JABATAN PENDAFTAR','UNIVERSITI SAINS MALAYSIA'],y,true);doc.setFont('helvetica','bold');doc.setFontSize(11);
  y+=2;doc.setLineDashPattern([0.6,0.6],0);doc.line(15,y,195,y);doc.setLineDashPattern([],0);y+=9;doc.setFontSize(10);doc.text('REKOD KERJA LEBIH MASA',20,y);y+=12;
  doc.text('Nama',20,y);doc.setFont('helvetica','normal');doc.text(': '+(namaPenuh(bil)||NAMA(bil)).toUpperCase(),52,y);doc.setLineDashPattern([0.4,0.8],0);doc.line(55,y+1,130,y+1);doc.setLineDashPattern([],0);y+=9;
  const[yy,mm]=ym.split('-');doc.setFont('helvetica','bold');doc.text('Bulan & Tahun',20,y);doc.setFont('helvetica','normal');doc.text(': '+BLN[+mm-1]+' '+yy,52,y);doc.setLineDashPattern([0.4,0.8],0);doc.line(55,y+1,130,y+1);doc.setLineDashPattern([],0);y+=11;
