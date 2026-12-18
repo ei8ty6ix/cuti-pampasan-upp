@@ -167,6 +167,7 @@ body[data-role=staf] main{max-width:860px}
 .st{background:var(--card)}
 body[data-role=staf] header .top{max-width:860px;margin:0 auto}.rc .top>span.chip{flex:none}
 @media(max-width:560px){.k small{text-transform:none;letter-spacing:0;font-size:12.5px}.pghead h2{font-size:19px}header{padding-top:10px}}
+#dash .wg.k{grid-column:span 4}@media(max-width:860px){#dash .wg.k{grid-column:span 6}#dash .wg.k:nth-child(3){grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -442,8 +443,7 @@ function renderDash(){const C=STAF.map(([b,n])=>({b,n,c:compute(b)}));const ta=C
  const KK={};GU.forEach(r=>KK[r.bil]=(KK[r.bil]||0)+1);const T3=Object.keys(KK).map(Number).sort((a,b)=>KK[b]-KK[a]||a-b).slice(0,3);
  let h=`<div class="wg k"><small><span class="kd" style="background:var(--pri)"></span>Paling kerap ambil cuti pampasan ${yr}</small>${T3.length?`<ol class="top3">${T3.map((b,i)=>`<li><span class="rk">${i+1}</span><span class="tn">${esc(NAMA(b))}</span><b>${KK[b]} kali</b></li>`).join('')}</ol><div class="ks">Semua staf: ${GU.length} kali</div>`:'<div class="kv">–</div><div class="ks">belum ada cuti diluluskan</div>'}</div>`
   +(()=>{const B3=C.filter(x=>x.c.aktif>0).sort((a,b)=>b.c.aktif-a.c.aktif||a.b-b.b).slice(0,3);return`<div class="wg k"><small><span class="kd" style="background:var(--acc)"></span>Cuti pampasan paling banyak</small>${B3.length?`<ol class="top3">${B3.map((x,i)=>`<li><span class="rk">${i+1}</span><span class="tn">${esc(x.n)}</span><b>${jm(x.c.aktif)}</b></li>`).join('')}</ol><div class="ks">Baki semua staf: ${jm(ta)}</div>`:'<div class="kv">–</div><div class="ks">belum ada staf yang mempunyai baki</div>'}</div>`})()
-  +kpi('Menunggu keputusan',String(nPend),nPend?'permohonan dan claim':'tiada tindakan diperlukan','var(--y)')
-  +kpi('Kerja lebih masa bulan ini',jm(blnIni),'cuti gantian digunakan '+jm(gunaIni),'var(--g)');
+  +kpi('Menunggu keputusan',String(nPend),nPend?'permohonan dan claim':'tiada tindakan diperlukan','var(--y)');
  // Perlu tindakan
  h+=`<div class="wg w7"><div class="wh"><h4>Perlu tindakan</h4>${nPend>5?`<a href="#rekod" data-x="lihatPending">Lihat semua (${nPend})</a>`:`<small>${nPend} item</small>`}</div>${pend.length?`<ul class="tl">${pend.slice(0,5).map(r=>{const j=r.jenis==='jam';const m=j?otMin(r):useMin(r);
    return`<li><span class="tag">${r.bil}</span><span><b>${esc(NAMA(r.bil))}</b> · ${j?'Claim +':'Cuti gantian −'}${jm(m)}<small>${j?fd(r.tarikh)+(r.cat?' · '+esc(r.cat):''):esc(slotTxt(slotsOf(r)))}</small></span><span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="btn s g" data-st="Diluluskan" data-id="${esc(r.id)}">Lulus</button><button class="btn s d" data-st="Tidak diluluskan" data-id="${esc(r.id)}">Tolak</button></span></li>`}).join('')}</ul>`:'<p class="empty">Tiada permohonan atau claim yang menunggu. Semua sudah diproses.</p>'}</div>`;
