@@ -168,6 +168,7 @@ body[data-role=staf] main{max-width:860px}
 body[data-role=staf] header .top{max-width:860px;margin:0 auto}.rc .top>span.chip{flex:none}
 @media(max-width:560px){.k small{text-transform:none;letter-spacing:0;font-size:12.5px}.pghead h2{font-size:19px}header{padding-top:10px}}
 #dash .wg.k{grid-column:span 4}@media(max-width:860px){#dash .wg.k{grid-column:span 6}#dash .wg.k:nth-child(3){grid-column:1/-1}}
+.pb .bl{width:52px;flex:none;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}.pb li{align-items:flex-start}.pb .prog{margin-top:5px}
 </style>
 </head>
 <body>
@@ -453,9 +454,11 @@ function renderDash(){const C=STAF.map(([b,n])=>({b,n,c:compute(b)}));const ta=C
  // Baki setiap staf
  const S=C.filter(x=>x.c.aktif>0).sort((a,b)=>b.c.aktif-a.c.aktif);const mx=Math.max(1,...S.map(x=>x.c.aktif));
  h+=`<div class="wg w7"><div class="wh"><h4>Baki setiap staf</h4><a href="#baki">Senarai penuh</a></div>${S.length?`<div class="hb">${S.slice(0,10).map(x=>`<span class="nm">${x.b} · ${esc(x.n)}</span><span class="tr" data-tip="${esc(x.n)}: ${jm(x.c.aktif)}${x.c.near?' · '+jm(x.c.near)+' hampir luput':''}"><span class="fl" style="display:block;width:${x.c.aktif/mx*100}%"></span></span><span class="v">${jm(x.c.aktif)}</span>`).join('')}</div>${S.length>10?`<p class="note">+${S.length-10} staf lagi</p>`:''}<p class="note" style="margin-bottom:0">${STAF.length-S.length} staf tiada baki.</p>`:'<p class="empty">Belum ada staf yang mempunyai baki.</p>'}</div>`;
- // Trend 6 bulan
- const M=bulanLalu(6);const V=M.map(m=>REC.filter(r=>okJam(r)&&r.tarikh.slice(0,7)===m).reduce((a,r)=>a+otMin(r),0));const vm=Math.max(1,...V);const iMax=V.indexOf(Math.max(...V));
- h+=`<div class="wg w5"><div class="wh"><h4>Kerja lebih masa 6 bulan</h4><small>jam diluluskan</small></div><div class="cols">${M.map((m,i)=>`<div class="c${i===M.length-1?' now':''}" data-tip="${BLs[+m.slice(5)-1]} ${m.slice(0,4)}: ${jm(V[i])}">${(i===iMax&&V[i])||i===M.length-1?`<span class="lab">${Math.round(V[i]/6)/10} j</span>`:''}<div class="bar" style="height:${V[i]/vm*100}%"></div></div>`).join('')}</div><div class="cx">${M.map(m=>`<span>${BLs[+m.slice(5)-1]}</span>`).join('')}</div></div>`;
+ // Paling kerap bercuti setiap bulan (cuti gantian diluluskan, ikut bulan tarikh cuti)
+ const M=bulanLalu(6).reverse();const GA=REC.filter(r=>r.jenis==='guna'&&stOf(r)==='Diluluskan');
+ const PB=M.map(m=>{const K={};let n=0;GA.forEach(r=>{if(slotsOf(r).some(x=>x.tarikh.slice(0,7)===m)){K[r.bil]=(K[r.bil]||0)+1;n++}});const mx=Math.max(0,...Object.values(K));return{m,n,mx,top:Object.keys(K).map(Number).filter(b=>K[b]===mx).sort((a,b)=>a-b)}});
+ const pmx=Math.max(1,...PB.map(x=>x.mx));
+ h+=`<div class="wg w5"><div class="wh"><h4>Paling kerap bercuti setiap bulan</h4><small>6 bulan</small></div><ul class="tl pb">${PB.map(x=>`<li><span class="bl">${BLs[+x.m.slice(5)-1]} ${x.m.slice(2,4)}</span><span>${x.mx?`<b>${esc(x.top.slice(0,2).map(NAMA).join(' & '))}${x.top.length>2?' +'+(x.top.length-2):''}</b><small>${x.mx} kali · semua staf ${x.n} kali</small><div class="prog" data-tip="${BLs[+x.m.slice(5)-1]} ${x.m.slice(0,4)}: ${x.n} cuti diluluskan"><i style="width:${x.mx/pmx*100}%"></i></div>`:'<small style="padding:6px 0">Tiada cuti diluluskan</small>'}</span></li>`).join('')}</ul></div>`;
  // Aktiviti terkini
  const lat=REC.slice().sort((a,b)=>(b.dicipta||'').localeCompare(a.dicipta||'')).slice(0,6);
  h+=`<div class="wg full"><div class="wh"><h4>Aktiviti terkini</h4><a href="#rekod">Semua rekod</a></div>${lat.length?`<ul class="tl">${lat.map(r=>{const j=r.jenis==='jam';const st=stOf(r);return`<li><span class="tag">${r.bil}</span><span><b>${esc(NAMA(r.bil))}</b> · ${j?'Kerja lebih masa +'+jm(otMin(r)):'Cuti gantian −'+jm(useMin(r))}<small>${j?fd(r.tarikh)+(r.cat?' · '+esc(r.cat):''):esc(slotTxt(slotsOf(r)))}</small></span><span class="chip ${j&&!r.dariStaf&&st==='Diluluskan'?'x':STC[st]||'x'}">${j&&!r.dariStaf&&st==='Diluluskan'?'Direkod':st}</span></li>`}).join('')}</ul>`:'<p class="empty">Belum ada rekod.</p>'}</div>`;
