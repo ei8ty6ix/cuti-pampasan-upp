@@ -395,7 +395,8 @@ function renderDash(){const C=STAF.map(([b,n])=>({b,n,c:compute(b)}));const ta=C
  const nPend=pend.length,nAda=C.filter(x=>x.c.aktif>0).length;
  const kpi=(t,v,sub,dot)=>`<div class="wg k"><small>${dot?`<span class="kd" style="background:${dot}"></span>`:''}${t}</small><div class="kv">${v}</div><div class="ks">${sub}</div></div>`;
  const yr=TODAY.slice(0,4),GU=REC.filter(r=>r.jenis==='guna'&&stOf(r)==='Diluluskan'&&(r.tarikhMohon||'').slice(0,4)===yr);
- let h=kpi('Kekerapan cuti pampasan '+yr,GU.length+' kali',GU.length?new Set(GU.map(r=>r.bil)).size+' staf · jumlah '+jm(GU.reduce((a,r)=>a+useMin(r),0)):'belum ada cuti diluluskan','var(--pri)')
+ const KK={};GU.forEach(r=>KK[r.bil]=(KK[r.bil]||0)+1);const kmax=Math.max(0,...Object.values(KK));const top=Object.keys(KK).filter(b=>KK[b]===kmax).map(Number);
+ let h=kpi('Paling kerap ambil cuti pampasan '+yr,top.length?esc(top.slice(0,2).map(NAMA).join(' & '))+(top.length>2?' +'+(top.length-2):''):'–',top.length?kmax+' kali diluluskan · semua staf '+GU.length+' kali':'belum ada cuti diluluskan','var(--pri)')
   +kpi('Hampir luput (30 hari)',jm(tn),C.filter(x=>x.c.near>0).length+' staf perlu guna segera','var(--acc)')
   +kpi('Menunggu keputusan',String(nPend),nPend?'permohonan dan claim':'tiada tindakan diperlukan','var(--y)')
   +kpi('Kerja lebih masa bulan ini',jm(blnIni),'cuti gantian digunakan '+jm(gunaIni),'var(--g)');
