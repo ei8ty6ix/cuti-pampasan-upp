@@ -100,6 +100,30 @@ details{margin-top:24px;font-size:14px}summary{cursor:pointer;color:var(--mut);m
 .pv{background:var(--yb);color:var(--y);padding:10px 12px;border-radius:10px;margin-bottom:12px}
 @media(max-width:560px){header{position:static}.sum small{font-size:11.5px}nav a{padding:10px 10px 12px;font-size:14px}header h1{font-size:17px}.hlogo{display:none}header p{font-size:12px}.sum{gap:6px}.sum div{padding:8px 10px}.sum b{font-size:15px;line-height:1.3;display:block}.grid{grid-template-columns:minmax(0,1fr)}.slot{grid-template-columns:1fr 1fr}.slot .tot{padding-bottom:0}.acts{grid-template-columns:1fr 1fr}.acard{padding:14px}}
 .cslot{grid-template-columns:1fr 2fr 1fr 1fr auto}@media(max-width:560px){.cslot{grid-template-columns:1fr 1fr}.cslot label:nth-child(2){grid-column:1/-1}}
+/* Dashboard */
+.dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.wg{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh);display:flex;flex-direction:column}
+.wg.k{grid-column:span 3;padding:14px 16px}.wg.full{grid-column:1/-1}.wg.w7{grid-column:span 7}.wg.w5{grid-column:span 5}
+.wh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}.wh h4{margin:0;font-size:14.5px;font-weight:700}.wh a,.wh small{font-size:12.5px;color:var(--mut)}.wh a{color:var(--pri);text-decoration:none;font-weight:600}
+.k small{color:var(--mut);font-size:12.5px;display:block}.k .kv{font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.25;margin-top:4px}.k .ks{font-size:12px;color:var(--mut);margin-top:2px}
+.k .kd{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}
+.hb{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:6px 10px;align-items:center;font-size:13px}
+.hb .tr{height:12px;background:var(--panel);border-radius:4px;overflow:hidden}.hb .fl{height:100%;background:var(--pri);border-radius:0 4px 4px 0;min-width:2px}
+.hb .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb .v{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap;font-size:12.5px}
+.cols{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:18px;border-bottom:1px solid var(--line)}
+.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.cols .bar{width:min(36px,70%);background:var(--pri);border-radius:4px 4px 0 0;min-height:2px}.cols .c.now .bar{background:var(--acc)}
+.cols .lab{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums;margin-bottom:4px;white-space:nowrap}
+.cx{display:flex;gap:10px}.cx span{flex:1;text-align:center;font-size:11.5px;color:var(--mut);padding-top:6px}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}.tl li:last-child{border-bottom:0}
+.tl li>span:nth-child(2){flex:1}.tl small{display:block;color:var(--mut);font-size:12px}
+.tl .tag{width:30px;height:30px;font-size:12px}
+.empty{color:var(--mut);font-size:13px;padding:12px 0}
+.prog{height:6px;background:var(--panel);border-radius:99px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--pri);border-radius:99px}.prog.y i{background:var(--acc)}
+#tip{position:fixed;pointer-events:none;background:#1b2333;color:#fff;font-size:12.5px;padding:6px 10px;border-radius:8px;z-index:40;display:none;max-width:240px;box-shadow:0 6px 20px #0003}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}.sw .wg{padding:12px 14px;grid-column:auto!important}
+@media(max-width:860px){.wg,.wg.w7,.wg.w5{grid-column:1/-1}.wg.k{grid-column:span 6}}
+@media(max-width:560px){.dash{gap:10px}.k .kv{font-size:19px}.hb{grid-template-columns:90px 1fr auto}.sw{grid-template-columns:1fr 1fr 1fr;gap:6px}.sw .wg{padding:10px}.sw .kv{font-size:16px}}
 </style>
 </head>
 <body>
@@ -112,9 +136,10 @@ details{margin-top:24px;font-size:14px}summary{cursor:pointer;color:var(--mut);m
  <div class="top"><img class="hlogo" src="logo.png" alt="USM APEX"><div class="ttl"><h1>Cuti Pampasan</h1>
  <p>Seksyen Pengambilan Pelajar · <span id="today"></span></p></div><button class="out" id="keluar">Log keluar</button></div>
  <div class="sum" id="sum"><div><small>Jumlah baki semua staf</small><b id="sBal">–</b></div><div><small>Hampir luput (30 hari)</small><b id="sNear">–</b></div><div><small>Menunggu keputusan</small><b id="sPend">–</b></div></div>
- <nav id="nav"><a href="#baki" id="nBaki">Baki Staf</a><a href="#rekod" id="nRekod">Rekod &amp; Kelulusan</a><a href="#claim" id="nClaim">Claim Kerja Lebih Masa</a><a href="#mohon" id="nMohon">Akaun Staf</a></nav>
+ <nav id="nav"><a href="#dash" id="nDash">Dashboard</a><a href="#baki" id="nBaki">Baki Staf</a><a href="#rekod" id="nRekod">Rekod &amp; Kelulusan</a><a href="#claim" id="nClaim">Claim Kerja Lebih Masa</a><a href="#mohon" id="nMohon">Akaun Staf</a></nav>
 </header>
 <main>
+ <section id="pDash" hidden><div class="dash" id="dash"></div></section>
  <section id="pBaki">
   <div class="bar"><input id="q" placeholder="Cari nama atau nombor" aria-label="Cari"><button class="btn" id="csv">CSV</button><button class="btn" id="xls">Excel</button></div>
   <p class="note store"></p>
@@ -146,7 +171,7 @@ details{margin-top:24px;font-size:14px}summary{cursor:pointer;color:var(--mut);m
  </details>
 </main>
 <div class="modal" id="modal"><div class="mb" id="mb"></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast"></div><div id="tip"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -197,8 +222,8 @@ function compute(bil,recs,asOf){recs=recs||REC;asOf=asOf||'9999-12-31';
 /* ===== Paparan ===== */
 const HDR=[document.querySelector('header h1').textContent,document.querySelector('header p').innerHTML];
 function route(){const sv=ROLE==='staf'||PREVIEW!=null;if(!sv){document.querySelector('header h1').textContent=HDR[0];document.querySelector('header p').innerHTML=HDR[1];$('today').textContent=fd(TODAY)}$('sum').hidden=sv;$('nav').hidden=sv;$('setD').hidden=sv;$('pStaf').hidden=!sv;
- const r=sv?'':location.hash==='#rekod'?'rekod':location.hash==='#claim'&&ROLE==='admin'?'claim':location.hash==='#mohon'&&ROLE==='admin'?'mohon':'baki';$('pBaki').hidden=r!=='baki';$('pRekod').hidden=r!=='rekod';$('pMohon').hidden=r!=='mohon';$('pClaim').hidden=r!=='claim';$('nClaim').className=r==='claim'?'on':'';$('nClaim').hidden=ROLE!=='admin';if(r==='claim')initClaim();$('nBaki').className=r==='baki'?'on':'';$('nRekod').className=r==='rekod'?'on':'';$('nMohon').className=r==='mohon'?'on':'';$('nMohon').hidden=ROLE!=='admin';render()}
-function render(){if(ROLE==='staf'||PREVIEW!=null){renderStaf();return}renderMohon();if(cInit&&!$('pClaim').hidden){cCalc();cAda()}const q=$('q').value.trim().toLowerCase();let ta=0,tn=0,tp=0;
+ const r=sv?'':location.hash==='#baki'?'baki':location.hash==='#rekod'?'rekod':location.hash==='#claim'&&ROLE==='admin'?'claim':location.hash==='#mohon'&&ROLE==='admin'?'mohon':'dash';$('pDash').hidden=r!=='dash';$('nDash').className=r==='dash'?'on':'';$('sum').hidden=sv||r==='dash';$('pBaki').hidden=r!=='baki';$('pRekod').hidden=r!=='rekod';$('pMohon').hidden=r!=='mohon';$('pClaim').hidden=r!=='claim';$('nClaim').className=r==='claim'?'on':'';$('nClaim').hidden=ROLE!=='admin';if(r==='claim')initClaim();$('nBaki').className=r==='baki'?'on':'';$('nRekod').className=r==='rekod'?'on':'';$('nMohon').className=r==='mohon'?'on':'';$('nMohon').hidden=ROLE!=='admin';render()}
+function render(){if(ROLE==='staf'||PREVIEW!=null){renderStaf();return}renderMohon();if(!$('pDash').hidden)renderDash();if(cInit&&!$('pClaim').hidden){cCalc();cAda()}const q=$('q').value.trim().toLowerCase();let ta=0,tn=0,tp=0;
  const rows=STAF.map(([bil,nama])=>{const c=compute(bil);ta+=c.aktif;tn+=c.near;tp+=c.pending;return{bil,nama,c}});
  $('sBal').textContent=jm(ta);$('sNear').textContent=jm(tn);$('sPend').textContent=tp;
  $('list').innerHTML=rows.filter(x=>!q||x.nama.toLowerCase().includes(q)||String(x.bil)===q).map(({bil,nama,c})=>{
@@ -360,6 +385,37 @@ function apply(d){if(d.staf&&d.staf.length)STAF=d.staf;REC=d.rekod||[];PROFIL=d.
 const slotTxt=sl=>sl.map(s=>fd(s.tarikh)+' '+(s.mula?t12(s.mula)+' – '+t12(s.tamat):'(sehari penuh)')).join('; ');
 function staffSum(){const bil=MYBIL,c=compute(bil);return{bil,nama:NAMA(bil),aktif:c.aktif,near:c.near,luput:c.luput,next:c.next||'',c}}
 
+/* ===== Dashboard admin (widget) ===== */
+const BLs=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+function bulanLalu(n){const d=pd(TODAY.slice(0,7)+'-01');const o=[];for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);o.push(ymd(x).slice(0,7))}return o}
+function renderDash(){const C=STAF.map(([b,n])=>({b,n,c:compute(b)}));const ta=C.reduce((a,x)=>a+x.c.aktif,0),tn=C.reduce((a,x)=>a+x.c.near,0);
+ const pend=REC.filter(r=>stOf(r)==='Menunggu'&&(r.jenis==='guna'||r.status==='Menunggu')).sort((a,b)=>(a.dicipta||'').localeCompare(b.dicipta||''));
+ const ym=TODAY.slice(0,7);const okJam=r=>r.jenis==='jam'&&stOf(r)==='Diluluskan';const blnIni=REC.filter(r=>okJam(r)&&r.tarikh.slice(0,7)===ym).reduce((a,r)=>a+otMin(r),0);
+ const gunaIni=REC.filter(r=>r.jenis==='guna'&&stOf(r)==='Diluluskan').reduce((a,r)=>a+slotsOf(r).filter(s=>s.tarikh.slice(0,7)===ym).reduce((x,s)=>x+s.minit,0),0);
+ const nPend=pend.length,nAda=C.filter(x=>x.c.aktif>0).length;
+ const kpi=(t,v,sub,dot)=>`<div class="wg k"><small>${dot?`<span class="kd" style="background:${dot}"></span>`:''}${t}</small><div class="kv">${v}</div><div class="ks">${sub}</div></div>`;
+ let h=kpi('Jumlah baki semua staf',jm(ta),nAda+' daripada '+STAF.length+' staf ada baki','var(--pri)')
+  +kpi('Hampir luput (30 hari)',jm(tn),C.filter(x=>x.c.near>0).length+' staf perlu guna segera','var(--acc)')
+  +kpi('Menunggu keputusan',String(nPend),nPend?'permohonan dan claim':'tiada tindakan diperlukan','var(--y)')
+  +kpi('Kerja lebih masa bulan ini',jm(blnIni),'cuti gantian digunakan '+jm(gunaIni),'var(--g)');
+ // Perlu tindakan
+ h+=`<div class="wg w7"><div class="wh"><h4>Perlu tindakan</h4>${nPend>5?`<a href="#rekod" data-x="lihatPending">Lihat semua (${nPend})</a>`:`<small>${nPend} item</small>`}</div>${pend.length?`<ul class="tl">${pend.slice(0,5).map(r=>{const j=r.jenis==='jam';const m=j?otMin(r):useMin(r);
+   return`<li><span class="tag">${r.bil}</span><span><b>${esc(NAMA(r.bil))}</b> · ${j?'Claim +':'Cuti gantian −'}${jm(m)}<small>${j?fd(r.tarikh)+(r.cat?' · '+esc(r.cat):''):esc(slotTxt(slotsOf(r)))}</small></span><span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="btn s g" data-st="Diluluskan" data-id="${esc(r.id)}">Lulus</button><button class="btn s d" data-st="Tidak diluluskan" data-id="${esc(r.id)}">Tolak</button></span></li>`}).join('')}</ul>`:'<p class="empty">Tiada permohonan atau claim yang menunggu. Semua sudah diproses.</p>'}</div>`;
+ // Akan luput
+ const lup=C.flatMap(x=>x.c.lots.filter(l=>l.baki>0&&l.d>=0&&l.d<=30).map(l=>({b:x.b,l}))).sort((a,b)=>a.l.luput.localeCompare(b.l.luput));
+ h+=`<div class="wg w5"><div class="wh"><h4>Akan luput dalam 30 hari</h4><small>${lup.length} lot</small></div>${lup.length?`<ul class="tl">${lup.slice(0,5).map(({b,l})=>`<li><span class="tag">${b}</span><span><b>${esc(NAMA(b))}</b><small>${jm(l.baki)} luput ${fd(l.luput)}</small><div class="prog y"><i style="width:${Math.max(4,100-l.d/30*100)}%"></i></div></span><span class="chip y">${l.d} hari</span></li>`).join('')}</ul>`:'<p class="empty">Tiada jam yang akan luput dalam 30 hari.</p>'}</div>`;
+ // Baki setiap staf
+ const S=C.filter(x=>x.c.aktif>0).sort((a,b)=>b.c.aktif-a.c.aktif);const mx=Math.max(1,...S.map(x=>x.c.aktif));
+ h+=`<div class="wg w7"><div class="wh"><h4>Baki setiap staf</h4><a href="#baki">Senarai penuh</a></div>${S.length?`<div class="hb">${S.slice(0,10).map(x=>`<span class="nm">${x.b} · ${esc(x.n)}</span><span class="tr" data-tip="${esc(x.n)}: ${jm(x.c.aktif)}${x.c.near?' · '+jm(x.c.near)+' hampir luput':''}"><span class="fl" style="display:block;width:${x.c.aktif/mx*100}%"></span></span><span class="v">${jm(x.c.aktif)}</span>`).join('')}</div>${S.length>10?`<p class="note">+${S.length-10} staf lagi</p>`:''}<p class="note" style="margin-bottom:0">${STAF.length-S.length} staf tiada baki.</p>`:'<p class="empty">Belum ada staf yang mempunyai baki.</p>'}</div>`;
+ // Trend 6 bulan
+ const M=bulanLalu(6);const V=M.map(m=>REC.filter(r=>okJam(r)&&r.tarikh.slice(0,7)===m).reduce((a,r)=>a+otMin(r),0));const vm=Math.max(1,...V);const iMax=V.indexOf(Math.max(...V));
+ h+=`<div class="wg w5"><div class="wh"><h4>Kerja lebih masa 6 bulan</h4><small>jam diluluskan</small></div><div class="cols">${M.map((m,i)=>`<div class="c${i===M.length-1?' now':''}" data-tip="${BLs[+m.slice(5)-1]} ${m.slice(0,4)}: ${jm(V[i])}">${(i===iMax&&V[i])||i===M.length-1?`<span class="lab">${Math.round(V[i]/6)/10} j</span>`:''}<div class="bar" style="height:${V[i]/vm*100}%"></div></div>`).join('')}</div><div class="cx">${M.map(m=>`<span>${BLs[+m.slice(5)-1]}</span>`).join('')}</div></div>`;
+ // Aktiviti terkini
+ const lat=REC.slice().sort((a,b)=>(b.dicipta||'').localeCompare(a.dicipta||'')).slice(0,6);
+ h+=`<div class="wg full"><div class="wh"><h4>Aktiviti terkini</h4><a href="#rekod">Semua rekod</a></div>${lat.length?`<ul class="tl">${lat.map(r=>{const j=r.jenis==='jam';const st=stOf(r);return`<li><span class="tag">${r.bil}</span><span><b>${esc(NAMA(r.bil))}</b> · ${j?'Kerja lebih masa +'+jm(otMin(r)):'Cuti gantian −'+jm(useMin(r))}<small>${j?fd(r.tarikh)+(r.cat?' · '+esc(r.cat):''):esc(slotTxt(slotsOf(r)))}</small></span><span class="chip ${STC[st]||'x'}">${j&&!r.dariStaf&&st==='Diluluskan'?'Direkod':st}</span></li>`}).join('')}</ul>`:'<p class="empty">Belum ada rekod.</p>'}</div>`;
+ $('dash').innerHTML=h}
+document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');const tp=$('tip');if(!t){tp.style.display='none';return}tp.textContent=t.dataset.tip;tp.style.display='block';tp.style.left=Math.min(innerWidth-250,e.clientX+12)+'px';tp.style.top=(e.clientY+14)+'px'});
+
 /* ===== Admin: Claim Cuti Pampasan (Rekod Kerja Lebih Masa) ===== */
 let CROWS=[],cInit=false;const BLN=['JANUARI','FEBRUARI','MAC','APRIL','MEI','JUN','JULAI','OGOS','SEPTEMBER','OKTOBER','NOVEMBER','DISEMBER'];
 const cMin=r=>{const a=hm(r.dari),b=hm(r.hingga);if(a==null||b==null)return null;let d=b-a;if(d<=0)d+=1440;return d};
@@ -430,6 +486,7 @@ const ACT={
  async batal(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti batal?';return}try{await api('batal',{id:b.dataset.id});toast('Permohonan dibatalkan.')}catch(e){toast(e.message)}},
  borang(b){pdf(b.dataset.id)},
  cAdd(){if(CROWS.length<15){CROWS.push({tarikh:'',akt:'',dari:'',hingga:''});drawClaim()}},
+ lihatPending(){$('fSt').value='Menunggu';location.hash='rekod'},
  cRm(b){CROWS.splice(+b.dataset.i,1);drawClaim()},
  sPdf(b){const ym=b.dataset.ym;const L=cBulanRecs(MYBIL,ym);if(!L.length)return;const ids=L.map(r=>r.id);claimPdf(MYBIL,ym,L,compute(MYBIL,REC.filter(r=>!ids.includes(r.id))).aktif)},
  newClaim(){formClaimStaf()},
@@ -447,6 +504,11 @@ function renderStaf0(){const box=$('pStaf');const sm=staffSum(),c=sm.c;
  const P=PROFIL[sm.bil]||{};
  box.innerHTML=`<div class="hero"><small>Baki cuti pampasan anda</small><div class="num">${jm(sm.aktif)}</div><div class="hs"><span>Hampir luput: <b>${jm(sm.near)}</b></span><span>Telah luput: <b>${jm(sm.luput)}</b></span></div>${sm.next?`<p>Jam paling awal luput pada <b>${fd(sm.next)}</b>.</p>`:''}</div>
  <div class="acts"><button class="acard" data-a="newMohon"><span class="ic">−</span><b>Mohon cuti gantian</b><small>Guna baki jam anda</small></button><button class="acard" data-x="newClaim"><span class="ic">+</span><b>Hantar claim</b><small>Rekod kerja lebih masa</small></button></div>
+ ${(()=>{const yr=TODAY.slice(0,4);const tuntut=REC.filter(r=>r.jenis==='jam'&&stOf(r)==='Diluluskan'&&r.tarikh.slice(0,4)===yr).reduce((x,r)=>x+otMin(r),0);
+  const guna=REC.filter(r=>r.jenis==='guna'&&stOf(r)==='Diluluskan'&&(r.tarikhMohon||'').slice(0,4)===yr).reduce((x,r)=>x+useMin(r),0);const np=REC.filter(r=>stOf(r)==='Menunggu'&&(r.jenis==='guna'||r.status==='Menunggu')).length;
+  const lots=c.lots.filter(l=>l.baki>0&&l.d>=0).sort((a,b)=>a.luput.localeCompare(b.luput));const tot=d=>Math.max(1,days(addM(d,-SET.bulan),d));
+  return`<div class="sw"><div class="wg k"><small>Dituntut ${yr}</small><div class="kv">${jm(tuntut)}</div></div><div class="wg k"><small>Cuti digunakan ${yr}</small><div class="kv">${jm(guna)}</div></div><div class="wg k"><small>Menunggu keputusan</small><div class="kv">${np}</div></div></div>
+  ${lots.length?`<div class="wg" style="margin-top:10px"><div class="wh"><h4>Jam aktif &amp; tarikh luput</h4><small>${lots.length} lot</small></div><ul class="tl">${lots.map(l=>`<li><span style="flex:1"><b>${jm(l.baki)}</b> daripada ${fd(l.r.tarikh)}<small>Luput ${fd(l.luput)} · ${l.d} hari lagi</small><div class="prog${l.d<=30?' y':''}" data-tip="Baki tempoh sah: ${l.d} hari"><i style="width:${Math.min(100,Math.max(3,l.d/tot(l.luput)*100))}%"></i></div></span></li>`).join('')}</ul></div>`:''}`})()}
  <h2 class="h2">Permohonan saya</h2>${mohon.map(r=>{const st=c.fail.includes(r)?'Baki tak cukup':stOf(r);return`<div class="rc"><div class="top"><span><b>${jm(useMin(r))}</b><br><small class="note" style="margin:0">${esc(slotTxt(slotsOf(r)))}</small><br><small class="note" style="margin:0">Dimohon ${fd(r.tarikhMohon)}${r.tarikhKeputusan?' · keputusan '+fd(r.tarikhKeputusan):''}</small></span><span class="chip ${cls[st]||'x'}">${esc(st==='Menunggu'?'Menunggu kelulusan':st)}</span></div><div class="act"><button class="btn s" data-x="borang" data-id="${esc(r.id)}">Borang PDF</button>${st==='Menunggu'&&r.dariStaf?`<button class="btn s" data-x="batal" data-id="${esc(r.id)}">Batal permohonan</button>`:''}</div></div>`}).join('')||'<p class="note">Belum ada permohonan.</p>'}
  <h2 class="h2">Claim kerja lebih masa</h2>${(()=>{const J=REC.filter(r=>r.jenis==='jam').sort((a,b)=>b.tarikh.localeCompare(a.tarikh)||(b.mula||'').localeCompare(a.mula||''));if(!J.length)return'<p class="note">Belum ada claim.</p>';
   const yms=[...new Set(J.map(r=>r.tarikh.slice(0,7)))];return yms.map(ym=>{const[yy,mm]=ym.split('-');return`<h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">${BL[+mm-1]} ${yy}<button class="btn s" data-x="sPdf" data-ym="${ym}">Borang PDF</button></h3><ul class="hist sec">${J.filter(r=>r.tarikh.slice(0,7)===ym).map(r=>{const l=c.lots.find(x=>x.r.id===r.id);const st=l?l.st:stOf(r)==='Menunggu'?'Menunggu kelulusan':stOf(r);
