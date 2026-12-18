@@ -124,6 +124,7 @@ details{margin-top:24px;font-size:14px}summary{cursor:pointer;color:var(--mut);m
 .sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}.sw .wg{padding:12px 14px;grid-column:auto!important}
 @media(max-width:860px){.wg,.wg.w7,.wg.w5{grid-column:1/-1}.wg.k{grid-column:span 6}}
 @media(max-width:560px){.dash{gap:10px}.k .kv{font-size:19px}.hb{grid-template-columns:90px 1fr auto}.sw{grid-template-columns:1fr 1fr 1fr;gap:6px}.sw .wg{padding:10px}.sw .kv{font-size:16px}}
+.top3{list-style:none;margin:6px 0 2px;padding:0}.top3 li{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13.5px}.top3 .rk{width:20px;height:20px;border-radius:50%;background:var(--pril);color:var(--pri);font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}.top3 li:first-child .rk{background:var(--pri);color:var(--prit)}.top3 .tn{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.top3 b{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -395,8 +396,8 @@ function renderDash(){const C=STAF.map(([b,n])=>({b,n,c:compute(b)}));const ta=C
  const nPend=pend.length,nAda=C.filter(x=>x.c.aktif>0).length;
  const kpi=(t,v,sub,dot)=>`<div class="wg k"><small>${dot?`<span class="kd" style="background:${dot}"></span>`:''}${t}</small><div class="kv">${v}</div><div class="ks">${sub}</div></div>`;
  const yr=TODAY.slice(0,4),GU=REC.filter(r=>r.jenis==='guna'&&stOf(r)==='Diluluskan'&&(r.tarikhMohon||'').slice(0,4)===yr);
- const KK={};GU.forEach(r=>KK[r.bil]=(KK[r.bil]||0)+1);const kmax=Math.max(0,...Object.values(KK));const top=Object.keys(KK).filter(b=>KK[b]===kmax).map(Number);
- let h=kpi('Paling kerap ambil cuti pampasan '+yr,top.length?esc(top.slice(0,2).map(NAMA).join(' & '))+(top.length>2?' +'+(top.length-2):''):'–',top.length?kmax+' kali diluluskan · semua staf '+GU.length+' kali':'belum ada cuti diluluskan','var(--pri)')
+ const KK={};GU.forEach(r=>KK[r.bil]=(KK[r.bil]||0)+1);const T3=Object.keys(KK).map(Number).sort((a,b)=>KK[b]-KK[a]||a-b).slice(0,3);
+ let h=`<div class="wg k"><small><span class="kd" style="background:var(--pri)"></span>Paling kerap ambil cuti pampasan ${yr}</small>${T3.length?`<ol class="top3">${T3.map((b,i)=>`<li><span class="rk">${i+1}</span><span class="tn">${esc(NAMA(b))}</span><b>${KK[b]} kali</b></li>`).join('')}</ol><div class="ks">Semua staf: ${GU.length} kali</div>`:'<div class="kv">–</div><div class="ks">belum ada cuti diluluskan</div>'}</div>`
   +kpi('Hampir luput (30 hari)',jm(tn),C.filter(x=>x.c.near>0).length+' staf perlu guna segera','var(--acc)')
   +kpi('Menunggu keputusan',String(nPend),nPend?'permohonan dan claim':'tiada tindakan diperlukan','var(--y)')
   +kpi('Kerja lebih masa bulan ini',jm(blnIni),'cuti gantian digunakan '+jm(gunaIni),'var(--g)');
