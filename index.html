@@ -183,14 +183,14 @@ body[data-role=staf] header .top{max-width:860px;margin:0 auto}.rc .top>span.chi
 </style>
 </head>
 <body>
-<div id="login"><div class="box"><img class="llogo" src="logo.png" alt="Universiti Sains Malaysia · APEX"><h1>Sistem Cuti Pampasan</h1><p class="note" style="margin:0">Unit Pengambilan Pelajar, Bahagian Pengurusan Akademik · USM</p>
+<div id="login"><div class="box"><img class="llogo" src="logo.png" alt="Universiti Sains Malaysia · APEX"><h1>Sistem Cuti Pampasan</h1><p class="note" style="margin:0">Unit Pengambilan Pelajar Bahagian Pengurusan Akademik · USM</p>
 <form id="fApi" hidden style="text-align:left;margin:16px 0 8px"><p class="note">Sistem belum disambungkan ke Google Sheet. Tampal URL Web App Apps Script (berakhir dengan /exec).</p><input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;margin:4px 0 8px"><button class="btn p" type="submit" style="width:100%">Sambung</button></form>
 <div id="lMain"><div class="seg"><button type="button" class="btn p" id="tStaf" style="flex:1">Staf</button><button type="button" class="btn" id="tAdmin" style="flex:1">Admin</button></div>
 <form id="fLogin" style="text-align:left;margin:16px 0 8px"><div id="lNamaW"><label class="note" for="lNama" style="margin:0">Nama</label><select id="lNama" style="width:100%;margin:4px 0 12px"></select></div><label class="note" for="lPin" style="margin:0">Kata laluan</label><input id="lPin" type="password" autocomplete="current-password" style="width:100%;margin:4px 0 6px"><p id="lErr" style="color:var(--r);min-height:1.2em;margin:4px 0;font-size:14px"></p><button class="btn p" id="lBtn" type="submit" style="width:100%;font-size:17px;min-height:50px">Log masuk</button></form>
 <p class="note" id="loginNote">Kata laluan staf diberikan oleh Kerani Cuti.</p></div></div></div>
 <header>
  <div class="top"><img class="hlogo" src="logo.png" alt="USM APEX"><div class="ttl"><h1>Cuti Pampasan</h1>
- <p>Unit Pengambilan Pelajar, Bahagian Pengurusan Akademik · <span id="today"></span></p></div><button class="out" id="keluar">Log keluar</button></div>
+ <p>Unit Pengambilan Pelajar Bahagian Pengurusan Akademik · <span id="today"></span></p></div><button class="out" id="keluar">Log keluar</button></div>
  <nav id="nav"><a href="#dash" id="nDash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg>Dashboard</a><a href="#baki" id="nBaki"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg>Baki Staf</a><a href="#rekod" id="nRekod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M9 4a2 2 0 0 0-2 2H5v15h14V6h-2a2 2 0 0 0-2-2M8.5 13l2.5 2.5 4.5-5"/></svg>Rekod &amp; Kelulusan</a><a href="#claim" id="nClaim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>Claim Kerja Lebih Masa</a><a href="#mohon" id="nMohon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Akaun Staf</a></nav>
 </header>
 <main>
