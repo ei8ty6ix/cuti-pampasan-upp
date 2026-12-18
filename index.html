@@ -125,6 +125,48 @@ details{margin-top:24px;font-size:14px}summary{cursor:pointer;color:var(--mut);m
 @media(max-width:860px){.wg,.wg.w7,.wg.w5{grid-column:1/-1}.wg.k{grid-column:span 6}}
 @media(max-width:560px){.dash{gap:10px}.k .kv{font-size:19px}.hb{grid-template-columns:90px 1fr auto}.sw{grid-template-columns:1fr 1fr 1fr;gap:6px}.sw .wg{padding:10px}.sw .kv{font-size:16px}}
 .top3{list-style:none;margin:6px 0 2px;padding:0}.top3 li{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13.5px}.top3 .rk{width:20px;height:20px;border-radius:50%;background:var(--pril);color:var(--pri);font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}.top3 li:first-child .rk{background:var(--pri);color:var(--prit)}.top3 .tn{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.top3 b{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mut)}
+/* ===== Tema profesional ===== */
+:root{--bg:light-dark(#eef0f5,#0b1020);--card:light-dark(#fff,#121a2c);--panel:light-dark(#f4f5f9,#172036);--line:light-dark(#e2e5ec,#243049);--sh:none;--side:#2a0e3f;--side2:#3a1656;--sidet:#d9cce6}
+body{font-size:15px}
+.wg,.rc,.list,.sec,.acard,.sum div{box-shadow:none}
+.wg{border-radius:12px;padding:18px 20px}.wg.k{padding:16px 18px}
+.wh h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.k small{font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}.k .kd{display:none}
+.sum{margin:0 0 18px;max-width:none}.sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.sum div:first-child{background:var(--card)}.sum small{text-transform:uppercase;letter-spacing:.04em;font-size:11.5px;font-weight:600}
+.pghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}.pghead h2{margin:0;font-size:22px;letter-spacing:-.01em}.pghead span{color:var(--mut);font-size:13px}
+/* Kepala: bar ungu gelap */
+header{background:var(--side);border-bottom:0;color:#fff;padding:12px max(4vw,16px) 0}
+header h1{color:#fff;font-size:17px}header p{color:var(--sidet);opacity:.85}
+.hlogo{background:#fff;border-radius:6px;padding:3px 6px;height:32px}
+.out{color:var(--sidet);border-color:#ffffff33}.out:hover{background:#ffffff14;color:#fff}
+nav a{color:var(--sidet);display:flex;align-items:center;gap:8px;border-bottom-width:3px}nav a:hover{color:#fff}nav a.on{color:#fff;border-bottom-color:var(--acc)}
+nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header .top{max-width:none}
+main{max-width:1100px}
+/* Sisi kiri untuk admin pada skrin besar */
+@media(min-width:900px){
+ body[data-role=admin] header{position:fixed;left:0;top:0;bottom:0;width:240px;padding:22px 14px 18px;display:flex;flex-direction:column;z-index:6}
+ body[data-role=admin] header .top{display:contents}
+ body[data-role=admin] .hlogo{order:1;height:auto;width:100%;max-width:200px;padding:6px 10px;border-radius:8px;margin:0 auto 16px}
+ body[data-role=admin] header .ttl{flex:none;order:2;padding:0 8px 16px;border-bottom:1px solid #ffffff1f;margin-bottom:12px}
+ body[data-role=admin] nav{order:3;flex-direction:column;gap:2px;margin:0;max-width:none;overflow:visible}
+ body[data-role=admin] nav a{border-bottom:0;border-radius:8px;padding:10px 12px;font-weight:500;font-size:14px}
+ body[data-role=admin] nav a.on{background:var(--side2);box-shadow:inset 3px 0 0 var(--acc)}
+ body[data-role=admin] nav a:hover:not(.on){background:#ffffff0d}
+ body[data-role=admin] .out{order:4;margin-top:auto;width:100%;border-radius:8px;min-height:40px}
+ body[data-role=admin] main{margin-left:240px;padding:30px 40px 60px;max-width:calc(1100px + 240px)}
+}
+body[data-role=staf] main{max-width:860px}
+.hero{background:var(--side);box-shadow:none;border-radius:16px}
+.acard{border-radius:12px}.acard .ic{background:var(--panel)}
+#login{background:linear-gradient(160deg,var(--side) 0%,#4b1a6b 100%)}
+#login .box{box-shadow:0 30px 80px #0006;border:0;border-radius:16px}
+.btn.p{background:var(--side);border-color:var(--side)}
+.seg .btn.p{background:var(--card);border-color:transparent}
+.hb .fl,.cols .bar,.prog i{background:#5b2a86}
+.st{background:var(--card)}
+body[data-role=staf] header .top{max-width:860px;margin:0 auto}.rc .top>span.chip{flex:none}
+@media(max-width:560px){.k small{text-transform:none;letter-spacing:0;font-size:12.5px}.pghead h2{font-size:19px}header{padding-top:10px}}
 </style>
 </head>
 <body>
@@ -136,10 +178,11 @@ details{margin-top:24px;font-size:14px}summary{cursor:pointer;color:var(--mut);m
 <header>
  <div class="top"><img class="hlogo" src="logo.png" alt="USM APEX"><div class="ttl"><h1>Cuti Pampasan</h1>
  <p>Seksyen Pengambilan Pelajar · <span id="today"></span></p></div><button class="out" id="keluar">Log keluar</button></div>
- <div class="sum" id="sum"><div><small>Jumlah baki semua staf</small><b id="sBal">–</b></div><div><small>Hampir luput (30 hari)</small><b id="sNear">–</b></div><div><small>Menunggu keputusan</small><b id="sPend">–</b></div></div>
- <nav id="nav"><a href="#dash" id="nDash">Dashboard</a><a href="#baki" id="nBaki">Baki Staf</a><a href="#rekod" id="nRekod">Rekod &amp; Kelulusan</a><a href="#claim" id="nClaim">Claim Kerja Lebih Masa</a><a href="#mohon" id="nMohon">Akaun Staf</a></nav>
+ <nav id="nav"><a href="#dash" id="nDash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg>Dashboard</a><a href="#baki" id="nBaki"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg>Baki Staf</a><a href="#rekod" id="nRekod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M9 4a2 2 0 0 0-2 2H5v15h14V6h-2a2 2 0 0 0-2-2M8.5 13l2.5 2.5 4.5-5"/></svg>Rekod &amp; Kelulusan</a><a href="#claim" id="nClaim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>Claim Kerja Lebih Masa</a><a href="#mohon" id="nMohon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Akaun Staf</a></nav>
 </header>
 <main>
+ <div class="pghead" id="pgHead"><h2 id="pgT">Dashboard</h2><span id="pgD"></span></div>
+ <div class="sum" id="sum"><div><small>Jumlah baki semua staf</small><b id="sBal">–</b></div><div><small>Hampir luput (30 hari)</small><b id="sNear">–</b></div><div><small>Menunggu keputusan</small><b id="sPend">–</b></div></div>
  <section id="pDash" hidden><div class="dash" id="dash"></div></section>
  <section id="pBaki">
   <div class="bar"><input id="q" placeholder="Cari nama atau nombor" aria-label="Cari"><button class="btn" id="csv">CSV</button><button class="btn" id="xls">Excel</button></div>
@@ -222,8 +265,8 @@ function compute(bil,recs,asOf){recs=recs||REC;asOf=asOf||'9999-12-31';
 
 /* ===== Paparan ===== */
 const HDR=[document.querySelector('header h1').textContent,document.querySelector('header p').innerHTML];
-function route(){const sv=ROLE==='staf'||PREVIEW!=null;if(!sv){document.querySelector('header h1').textContent=HDR[0];document.querySelector('header p').innerHTML=HDR[1];$('today').textContent=fd(TODAY)}$('sum').hidden=sv;$('nav').hidden=sv;$('setD').hidden=sv;$('pStaf').hidden=!sv;
- const r=sv?'':location.hash==='#baki'?'baki':location.hash==='#rekod'?'rekod':location.hash==='#claim'&&ROLE==='admin'?'claim':location.hash==='#mohon'&&ROLE==='admin'?'mohon':'dash';$('pDash').hidden=r!=='dash';$('nDash').className=r==='dash'?'on':'';$('sum').hidden=sv||r==='dash';$('pBaki').hidden=r!=='baki';$('pRekod').hidden=r!=='rekod';$('pMohon').hidden=r!=='mohon';$('pClaim').hidden=r!=='claim';$('nClaim').className=r==='claim'?'on':'';$('nClaim').hidden=ROLE!=='admin';if(r==='claim')initClaim();$('nBaki').className=r==='baki'?'on':'';$('nRekod').className=r==='rekod'?'on':'';$('nMohon').className=r==='mohon'?'on':'';$('nMohon').hidden=ROLE!=='admin';render()}
+function route(){const sv=ROLE==='staf'||PREVIEW!=null;document.body.dataset.role=sv?'staf':'admin';$('pgHead').hidden=sv;if(!sv){document.querySelector('header h1').textContent=HDR[0];document.querySelector('header p').innerHTML=HDR[1];$('today').textContent=fd(TODAY)}$('sum').hidden=sv;$('nav').hidden=sv;$('setD').hidden=sv;$('pStaf').hidden=!sv;
+ const r=sv?'':location.hash==='#baki'?'baki':location.hash==='#rekod'?'rekod':location.hash==='#claim'&&ROLE==='admin'?'claim':location.hash==='#mohon'&&ROLE==='admin'?'mohon':'dash';$('pDash').hidden=r!=='dash';$('pgT').textContent={dash:'Dashboard',baki:'Baki Staf',rekod:'Rekod & Kelulusan',claim:'Claim Kerja Lebih Masa',mohon:'Akaun Staf'}[r]||'';$('pgD').textContent=fd(TODAY);$('nDash').className=r==='dash'?'on':'';$('sum').hidden=sv||r==='dash';$('pBaki').hidden=r!=='baki';$('pRekod').hidden=r!=='rekod';$('pMohon').hidden=r!=='mohon';$('pClaim').hidden=r!=='claim';$('nClaim').className=r==='claim'?'on':'';$('nClaim').hidden=ROLE!=='admin';if(r==='claim')initClaim();$('nBaki').className=r==='baki'?'on':'';$('nRekod').className=r==='rekod'?'on':'';$('nMohon').className=r==='mohon'?'on':'';$('nMohon').hidden=ROLE!=='admin';render()}
 function render(){if(ROLE==='staf'||PREVIEW!=null){renderStaf();return}renderMohon();if(!$('pDash').hidden)renderDash();if(cInit&&!$('pClaim').hidden){cCalc();cAda()}const q=$('q').value.trim().toLowerCase();let ta=0,tn=0,tp=0;
  const rows=STAF.map(([bil,nama])=>{const c=compute(bil);ta+=c.aktif;tn+=c.near;tp+=c.pending;return{bil,nama,c}});
  $('sBal').textContent=jm(ta);$('sNear').textContent=jm(tn);$('sPend').textContent=tp;
@@ -415,7 +458,7 @@ function renderDash(){const C=STAF.map(([b,n])=>({b,n,c:compute(b)}));const ta=C
  h+=`<div class="wg w5"><div class="wh"><h4>Kerja lebih masa 6 bulan</h4><small>jam diluluskan</small></div><div class="cols">${M.map((m,i)=>`<div class="c${i===M.length-1?' now':''}" data-tip="${BLs[+m.slice(5)-1]} ${m.slice(0,4)}: ${jm(V[i])}">${(i===iMax&&V[i])||i===M.length-1?`<span class="lab">${Math.round(V[i]/6)/10} j</span>`:''}<div class="bar" style="height:${V[i]/vm*100}%"></div></div>`).join('')}</div><div class="cx">${M.map(m=>`<span>${BLs[+m.slice(5)-1]}</span>`).join('')}</div></div>`;
  // Aktiviti terkini
  const lat=REC.slice().sort((a,b)=>(b.dicipta||'').localeCompare(a.dicipta||'')).slice(0,6);
- h+=`<div class="wg full"><div class="wh"><h4>Aktiviti terkini</h4><a href="#rekod">Semua rekod</a></div>${lat.length?`<ul class="tl">${lat.map(r=>{const j=r.jenis==='jam';const st=stOf(r);return`<li><span class="tag">${r.bil}</span><span><b>${esc(NAMA(r.bil))}</b> · ${j?'Kerja lebih masa +'+jm(otMin(r)):'Cuti gantian −'+jm(useMin(r))}<small>${j?fd(r.tarikh)+(r.cat?' · '+esc(r.cat):''):esc(slotTxt(slotsOf(r)))}</small></span><span class="chip ${STC[st]||'x'}">${j&&!r.dariStaf&&st==='Diluluskan'?'Direkod':st}</span></li>`}).join('')}</ul>`:'<p class="empty">Belum ada rekod.</p>'}</div>`;
+ h+=`<div class="wg full"><div class="wh"><h4>Aktiviti terkini</h4><a href="#rekod">Semua rekod</a></div>${lat.length?`<ul class="tl">${lat.map(r=>{const j=r.jenis==='jam';const st=stOf(r);return`<li><span class="tag">${r.bil}</span><span><b>${esc(NAMA(r.bil))}</b> · ${j?'Kerja lebih masa +'+jm(otMin(r)):'Cuti gantian −'+jm(useMin(r))}<small>${j?fd(r.tarikh)+(r.cat?' · '+esc(r.cat):''):esc(slotTxt(slotsOf(r)))}</small></span><span class="chip ${j&&!r.dariStaf&&st==='Diluluskan'?'x':STC[st]||'x'}">${j&&!r.dariStaf&&st==='Diluluskan'?'Direkod':st}</span></li>`}).join('')}</ul>`:'<p class="empty">Belum ada rekod.</p>'}</div>`;
  $('dash').innerHTML=h}
 document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');const tp=$('tip');if(!t){tp.style.display='none';return}tp.textContent=t.dataset.tip;tp.style.display='block';tp.style.left=Math.min(innerWidth-250,e.clientX+12)+'px';tp.style.top=(e.clientY+14)+'px'});
 
