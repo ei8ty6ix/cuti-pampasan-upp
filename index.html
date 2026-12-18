@@ -6,86 +6,113 @@
 <title>Cuti Pampasan UPP</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1220);--panel:light-dark(#f3f5f9,#121b2e);--card:light-dark(#fff,#0f1829);--ink:light-dark(#152238,#e5ebf6);--mut:light-dark(#5b6880,#9aa8c2);--line:light-dark(#e1e6ef,#223050);--pri:#0b2a5b;--pri2:light-dark(#0b2a5b,#8fb2ff);
---g:light-dark(#15803d,#4ade80);--gb:light-dark(#dcfce7,#0f2e1d);--y:light-dark(#8a5a00,#facc15);--yb:light-dark(#fef3c7,#33290a);--r:light-dark(#b91c1c,#f87171);--rb:light-dark(#fee2e2,#3a1414);--b:light-dark(#1d4ed8,#93c5fd);--bb:light-dark(#dbeafe,#132a4d);--x:light-dark(#475569,#a3b0c4);--xb:light-dark(#e5e9f0,#1c2840)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f6fa,#0b1120);--panel:light-dark(#f1f3f8,#141c2e);--card:light-dark(#fff,#111a2b);--ink:light-dark(#1b2333,#e6ebf5);--mut:light-dark(#667085,#98a2b8);--line:light-dark(#e6e9f0,#222d44);
+--pri:light-dark(#4b1a6b,#c4a3e6);--prit:light-dark(#fff,#1a0b26);--pril:light-dark(#f4eefa,#241634);--acc:#f08a00;
+--g:light-dark(#157347,#5ad18f);--gb:light-dark(#e6f6ee,#10291c);--y:light-dark(#8a5300,#f3c24f);--yb:light-dark(#fff4dc,#30250b);--r:light-dark(#b42318,#f58b80);--rb:light-dark(#fdecea,#361513);--b:light-dark(#1d4ed8,#93c5fd);--bb:light-dark(#e8efff,#132a4d);--x:light-dark(#525d70,#a3adc0);--xb:light-dark(#eef0f4,#1c2638);
+--sh:0 1px 2px #1018280d,0 1px 3px #1018281a;--r12:14px}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
-header{background:var(--pri);color:#fff;padding:18px max(4vw,16px) 0}
-header h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.1}
-header p{margin:4px 0 0;color:#c7d4ee;font-size:14px}
-.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;max-width:760px}
-.sum div{background:#ffffff14;border-radius:10px;padding:10px 12px}.sum small{display:block;color:#c7d4ee;font-size:13px}.sum b{font-size:22px}
-nav{display:flex;gap:4px;margin-top:14px}
-nav a{color:#c7d4ee;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;min-height:44px}
-nav a.on{background:var(--bg);color:var(--ink)}
-main{padding:16px max(4vw,16px) 60px;max-width:1000px}
+/* Kepala */
+header{background:var(--card);border-bottom:1px solid var(--line);padding:14px max(4vw,16px) 0;position:sticky;top:0;z-index:5}
+header .top{display:flex;align-items:center;gap:14px;max-width:1040px;margin:0 auto}
+.hlogo{height:34px;width:auto;flex:none;background:#fff;border-radius:6px;padding:2px 4px}
+header .ttl{flex:1}
+header h1{margin:0;font-size:19px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+header p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.out{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:99px;min-height:36px;padding:0 14px;cursor:pointer;font-size:13.5px;font-weight:500;flex:none}.out:hover{color:var(--ink);background:var(--panel)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px auto 0;max-width:1040px}
+.sum div{background:var(--panel);border-radius:12px;padding:10px 14px}.sum small{display:block;color:var(--mut);font-size:12.5px}.sum b{font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.sum div:first-child{background:var(--pril)}.sum div:first-child b{color:var(--pri)}
+nav{display:flex;gap:2px;margin:10px auto 0;max-width:1040px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--mut);text-decoration:none;padding:10px 14px 12px;font-weight:600;font-size:14.5px;white-space:nowrap;border-bottom:2.5px solid transparent}
+nav a:hover{color:var(--ink)}nav a.on{color:var(--pri);border-bottom-color:var(--pri)}
+main{padding:20px max(4vw,16px) 64px;max-width:1040px;margin:0 auto}
+/* Butang & input */
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .bar>input,.bar>select{flex:1 1 160px;width:auto}
-.btn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;white-space:nowrap}
-.btn.p{background:var(--pri);color:#fff;border-color:var(--pri)}.btn.s{min-height:36px;font-size:14px;padding:0 10px}.btn.g{color:var(--g);border-color:var(--g)}.btn.d{color:var(--r);border-color:var(--r)}
-:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
-input,select,textarea{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 10px;font-size:16px;width:100%}
-.list{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.st{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:0;border-bottom:1px solid var(--line);cursor:pointer;background:var(--card);width:100%;text-align:left}
+.btn{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:14.5px;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--panel)}
+.btn.p{background:var(--pri);color:var(--prit);border-color:var(--pri)}.btn.p:hover{filter:brightness(1.12)}
+.btn.s{min-height:34px;font-size:13.5px;padding:0 12px;border-radius:8px}.btn.g{color:var(--g);border-color:currentColor}.btn.d{color:var(--r);border-color:currentColor}
+.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
+input,select,textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:9px 12px;font-size:16px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px var(--pril)}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block}label input,label select,label textarea{margin-top:5px;color:var(--ink);font-weight:400}
+/* Senarai staf */
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--r12);overflow:hidden;box-shadow:var(--sh)}
+.st{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 16px;border:0;border-bottom:1px solid var(--line);cursor:pointer;background:var(--card);width:100%;text-align:left}
 .st:last-child{border-bottom:0}.st:hover{background:var(--panel)}
-.tag{width:40px;height:40px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
-.st b{display:block}.st small{color:var(--mut);font-size:13px}
-.bal{text-align:right;font-variant-numeric:tabular-nums}.bal b{font-size:17px}
-.chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.tag{width:36px;height:36px;border-radius:50%;background:var(--pril);color:var(--pri);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.st b{display:block;font-weight:600}.st small{color:var(--mut);font-size:12.5px}
+.bal{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;font-variant-numeric:tabular-nums;line-height:1.3}.bal b{font-size:16px}.bal br{display:none}.bal .chip{margin-top:0}.st{padding-top:11px;padding-bottom:11px}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;white-space:nowrap;margin-top:3px}
 .g{background:var(--gb);color:var(--g)}.y{background:var(--yb);color:var(--y)}.r{background:var(--rb);color:var(--r)}.x{background:var(--xb);color:var(--x)}.b{background:var(--bb);color:var(--b)}
 .note{font-size:13px;color:var(--mut);margin:10px 0}
-.rc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
-.rc .top{display:flex;gap:10px;align-items:center}
+/* Kad rekod */
+.rc{border:1px solid var(--line);border-radius:var(--r12);padding:14px 16px;margin-bottom:10px;background:var(--card);box-shadow:var(--sh)}
+.rc .top{display:flex;gap:12px;align-items:center}
 .rc .top>span:nth-child(2){flex:1}
-.rc table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
-.rc td,.rc th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}.rc th{color:var(--mut);font-weight:600;font-size:12px}
-.rc .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-start;justify-content:center;padding:3vh 10px;overflow-y:auto;z-index:9}
+.rc table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.rc td,.rc th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.rc th{color:var(--mut);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em}
+.rc .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+/* Modal */
+.modal{position:fixed;inset:0;background:#0f172a80;backdrop-filter:blur(2px);display:none;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow-y:auto;z-index:9}
 .modal.on{display:flex}
-.mb{background:var(--card);border-radius:14px;width:min(680px,100%)}
-.mh{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}.mh h2{margin:0;font-size:19px;flex:1}
-.bd{padding:16px}
+.mb{background:var(--card);border-radius:18px;width:min(700px,100%);box-shadow:0 24px 60px #0004}
+.mh{display:flex;gap:12px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}.mh h2{margin:0;font-size:18px;flex:1}
+.bd{padding:18px 20px 20px}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.big div{background:var(--panel);border-radius:10px;padding:10px}.big small{display:block;color:var(--mut);font-size:12px}.big b{font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.big div{background:var(--panel);border-radius:12px;padding:10px 12px}.big small{display:block;color:var(--mut);font-size:12px}.big b{font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid .w{grid-column:1/-1}
-label{font-size:13px;font-weight:600}
-.slot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr auto;gap:6px;align-items:end;padding:8px 0;border-bottom:1px solid var(--line)}
-.slot .tot{font-size:14px;font-weight:600;padding-bottom:10px;white-space:nowrap}
-.calc{background:var(--panel);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
-.calc div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.calc b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.slot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr auto;gap:8px;align-items:end;padding:10px 0;border-bottom:1px dashed var(--line)}
+.slot .tot{font-size:13.5px;font-weight:600;padding-bottom:11px;white-space:nowrap;color:var(--pri)}
+.calc{background:var(--pril);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px}
+.calc span{flex:1}.calc div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.calc b{font-variant-numeric:tabular-nums;white-space:nowrap}.calc div:last-child{border-top:1px solid var(--line);margin-top:4px;padding-top:7px}
 .err{color:var(--r);font-size:13px;font-weight:500;display:block;margin-top:6px}
-h3{font-size:15px;margin:14px 0 6px}
-.h2{font-size:18px;margin:22px 0 10px}.h2:first-child{margin-top:4px}
-.pv{background:var(--yb);color:var(--y);padding:10px 12px;border-radius:10px;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
-#login{position:fixed;inset:0;z-index:20;background:var(--pri);color:#fff;display:grid;place-items:center;padding:20px;overflow-y:auto}
-#login .box{background:var(--card);color:var(--ink);border-radius:16px;padding:28px 24px;width:min(420px,100%);text-align:center;box-shadow:0 20px 60px #0005}
-#login h1{font-size:26px;margin:12px 0 4px;line-height:1.15}#login .who{background:var(--panel);border-radius:10px;padding:12px;margin:18px 0;font-size:15px}#login .btn{width:100%;font-size:17px;min-height:50px}
-.out{position:absolute;top:14px;right:max(4vw,16px);background:#ffffff1a;color:#fff;border:0;border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer;font-size:14px}header{position:relative}
-.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.pick button{display:flex;gap:10px;align-items:center;text-align:left}
-.hist{list-style:none;margin:0;padding:0}.hist li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
-.hist li small{display:block;color:var(--mut)}
-.toast{pointer-events:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#102445;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:10;font-size:14px;max-width:92vw}.toast.on{display:block}
-details{margin-top:20px;font-size:14px}summary{cursor:pointer;color:var(--mut);min-height:44px;display:flex;align-items:center}
+h3{font-size:14px;margin:18px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.h2{font-size:17px;margin:28px 0 12px;font-weight:700}.h2:first-child{margin-top:0}
+/* Log masuk */
+#login{position:fixed;inset:0;z-index:20;background:radial-gradient(1200px 600px at 50% -10%,var(--pril),var(--bg));display:grid;place-items:center;padding:20px;overflow-y:auto}
+#login .box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:30px 26px 22px;width:min(400px,100%);text-align:center;box-shadow:0 20px 50px #1018281f}
+.llogo{width:200px;max-width:80%;height:auto;background:#fff;border-radius:8px;padding:4px 6px}
+#login h1{font-size:22px;margin:16px 0 2px;line-height:1.2;letter-spacing:-.01em}
+.seg{display:flex;gap:4px;background:var(--panel);border-radius:12px;padding:4px;margin-top:20px}.seg .btn{flex:1;border:0;background:transparent;min-height:38px;color:var(--mut)}.seg .btn.p{background:var(--card);color:var(--ink);box-shadow:var(--sh);filter:none}
+#fLogin label.note{color:var(--mut)}
+/* Paparan staf */
+.hero{background:linear-gradient(135deg,var(--pri),light-dark(#6b2a92,#8f6bb8));color:var(--prit);border-radius:20px;padding:22px 22px 18px;box-shadow:0 10px 30px #4b1a6b33}
+.hero small{display:block;opacity:.85;font-size:13.5px}.hero .num{font-size:clamp(32px,7vw,42px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:2px 0 12px;font-variant-numeric:tabular-nums}
+.hero .hs{display:flex;gap:8px;flex-wrap:wrap}.hero .hs span{background:#ffffff26;border-radius:99px;padding:4px 12px;font-size:13px}
+.hero p{margin:12px 0 0;font-size:13px;opacity:.9}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+.acard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;box-shadow:var(--sh);transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--pri);transform:translateY(-1px)}.acard .ic{width:34px;height:34px;border-radius:10px;background:var(--pril);color:var(--pri);display:grid;place-items:center;font-size:20px;font-weight:700;margin-bottom:8px}
+.acard b{font-size:15px}.acard small{color:var(--mut);font-size:12.5px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r12);padding:6px 16px;box-shadow:var(--sh)}
+.hist{list-style:none;margin:0;padding:0}.hist li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.hist li:last-child{border-bottom:0}
+.hist li small{display:block;color:var(--mut)}.hist li>span:first-child{flex:1}
+.toast{pointer-events:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1b2333;color:#fff;padding:11px 18px;border-radius:12px;display:none;z-index:30;font-size:14px;max-width:92vw;box-shadow:0 10px 30px #0003}.toast.on{display:block}
+details{margin-top:24px;font-size:14px}summary{cursor:pointer;color:var(--mut);min-height:44px;display:flex;align-items:center;font-weight:600}
 .set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px}
-@media(max-width:560px){.sum b{font-size:18px}.grid{grid-template-columns:minmax(0,1fr)}.slot{grid-template-columns:1fr 1fr;}.slot .tot{padding-bottom:0}}
+.pv{background:var(--yb);color:var(--y);padding:10px 12px;border-radius:10px;margin-bottom:12px}
+@media(max-width:560px){header{position:static}.sum small{font-size:11.5px}nav a{padding:10px 10px 12px;font-size:14px}header h1{font-size:17px}.hlogo{display:none}header p{font-size:12px}.sum{gap:6px}.sum div{padding:8px 10px}.sum b{font-size:15px;line-height:1.3;display:block}.grid{grid-template-columns:minmax(0,1fr)}.slot{grid-template-columns:1fr 1fr}.slot .tot{padding-bottom:0}.acts{grid-template-columns:1fr 1fr}.acard{padding:14px}}
 .cslot{grid-template-columns:1fr 2fr 1fr 1fr auto}@media(max-width:560px){.cslot{grid-template-columns:1fr 1fr}.cslot label:nth-child(2){grid-column:1/-1}}
 </style>
 </head>
 <body>
-<div id="login"><div class="box"><svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 8v12c0 9-7 15-16 18C11 35 4 29 4 20V8z" fill="#0b2a5b"/><text x="20" y="24" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Inter,sans-serif">UPP</text></svg><h1>Sistem Cuti Pampasan</h1><p class="note" style="margin:0">Unit Pengambilan Pelajar</p>
+<div id="login"><div class="box"><img class="llogo" src="logo.png" alt="Universiti Sains Malaysia · APEX"><h1>Sistem Cuti Pampasan</h1><p class="note" style="margin:0">Seksyen Pengambilan Pelajar · USM</p>
 <form id="fApi" hidden style="text-align:left;margin:16px 0 8px"><p class="note">Sistem belum disambungkan ke Google Sheet. Tampal URL Web App Apps Script (berakhir dengan /exec).</p><input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;margin:4px 0 8px"><button class="btn p" type="submit" style="width:100%">Sambung</button></form>
-<div id="lMain"><div style="display:flex;gap:6px;background:var(--panel);border-radius:10px;padding:4px;margin-top:18px"><button type="button" class="btn p" id="tStaf" style="flex:1">Staf</button><button type="button" class="btn" id="tAdmin" style="flex:1">Admin</button></div>
+<div id="lMain"><div class="seg"><button type="button" class="btn p" id="tStaf" style="flex:1">Staf</button><button type="button" class="btn" id="tAdmin" style="flex:1">Admin</button></div>
 <form id="fLogin" style="text-align:left;margin:16px 0 8px"><div id="lNamaW"><label class="note" for="lNama" style="margin:0">Nama</label><select id="lNama" style="width:100%;margin:4px 0 12px"></select></div><label class="note" for="lPin" style="margin:0">Kata laluan</label><input id="lPin" type="password" autocomplete="current-password" style="width:100%;margin:4px 0 6px"><p id="lErr" style="color:var(--r);min-height:1.2em;margin:4px 0;font-size:14px"></p><button class="btn p" id="lBtn" type="submit" style="width:100%;font-size:17px;min-height:50px">Log masuk</button></form>
 <p class="note" id="loginNote">Kata laluan staf diberikan oleh Kerani Cuti.</p></div></div></div>
 <header>
- <button class="out" id="keluar">Log keluar</button>
- <h1>Cuti Pampasan</h1>
- <p>Unit Pengambilan Pelajar · baki dalam jam dan minit · <span id="today"></span></p>
- <div class="sum" id="sum"><div><small>Jumlah baki</small><b id="sBal">–</b></div><div><small>Hampir luput (30 hari)</small><b id="sNear">–</b></div><div><small>Menunggu keputusan</small><b id="sPend">–</b></div></div>
- <nav id="nav"><a href="#baki" id="nBaki">Baki Staf</a><a href="#rekod" id="nRekod">Rekod Pampasan</a><a href="#claim" id="nClaim">Claim Cuti Pampasan</a><a href="#mohon" id="nMohon">Akaun Staf</a></nav>
+ <div class="top"><img class="hlogo" src="logo.png" alt="USM APEX"><div class="ttl"><h1>Cuti Pampasan</h1>
+ <p>Seksyen Pengambilan Pelajar · <span id="today"></span></p></div><button class="out" id="keluar">Log keluar</button></div>
+ <div class="sum" id="sum"><div><small>Jumlah baki semua staf</small><b id="sBal">–</b></div><div><small>Hampir luput (30 hari)</small><b id="sNear">–</b></div><div><small>Menunggu keputusan</small><b id="sPend">–</b></div></div>
+ <nav id="nav"><a href="#baki" id="nBaki">Baki Staf</a><a href="#rekod" id="nRekod">Rekod &amp; Kelulusan</a><a href="#claim" id="nClaim">Claim Kerja Lebih Masa</a><a href="#mohon" id="nMohon">Akaun Staf</a></nav>
 </header>
 <main>
  <section id="pBaki">
@@ -100,7 +127,7 @@ details{margin-top:20px;font-size:14px}summary{cursor:pointer;color:var(--mut);m
   <div id="rec"></div>
  </section>
  <section id="pClaim" hidden>
-  <h2 class="h2">Claim Cuti Pampasan</h2><p class="note">Isi kerja lebih masa yang dituntut untuk seorang staf bagi satu bulan. Tekan Simpan: jam direkod dalam Rekod Pampasan dan Borang Rekod Kerja Lebih Masa (PDF) dijana.</p>
+  <h2 class="h2">Claim kerja lebih masa</h2><p class="note">Isi kerja lebih masa seorang staf bagi satu bulan. Selepas disimpan, jam terus masuk ke baki dan borang Rekod Kerja Lebih Masa (PDF) dimuat turun.</p>
   <form id="fClaim" class="rc"><div class="grid"><label>Nama staf<select id="cS"></select></label><label>Bulan &amp; tahun<input type="month" id="cB"></label><label class="w">Nama penuh di borang (pilihan)<input id="cN" placeholder="cth. ZUHAIRI BIN MOHD DAUD"></label></div>
   <h3>Butiran kerja</h3><div id="cRows"></div><button type="button" class="btn s" data-x="cAdd" style="margin-top:8px">+ Tambah baris</button>
   <div class="calc" id="cCalc"></div><span class="err" id="cErr"></span>
@@ -350,7 +377,7 @@ function cCalc(){if(!$('cCalc'))return;const bil=+$('cS').value;const tot=CROWS.
  $('cCalc').innerHTML=`<div><span>Jumlah jam/minit yang dituntut</span><b>${jm(tot)}</b></div><div><span>Baki jam/minit dahulu</span><b>${jm(bef)}</b></div><div><span>Baki jam/minit terkini</span><b>${jm(bef+tot)}</b></div>`}
 function cBulanRecs(bil,ym){return REC.filter(r=>r.bil===bil&&r.jenis==='jam'&&stOf(r)!=='Tidak diluluskan'&&r.tarikh.slice(0,7)===ym).sort((a,b)=>a.tarikh.localeCompare(b.tarikh)||(a.mula||'').localeCompare(b.mula||''))}
 function cAda(){if(!$('cAda'))return;const bil=+$('cS').value,ym=$('cB').value;const L=cBulanRecs(bil,ym);
- $('cAda').innerHTML=L.length?`<ul class="hist">${L.map(r=>`<li><span><b>+${jm(otMin(r))}</b> ${fd(r.tarikh)}${r.mula?' ('+t12(r.mula)+' – '+t12(r.tamat)+')':''}<small>${esc(r.cat||'')}</small></span></li>`).join('')}</ul><button class="btn s" data-x="cPdf">Jana semula borang bulan ini</button>`:'<p class="note">Belum ada kerja lebih masa direkod untuk staf ini pada bulan ini.</p>'}
+ $('cAda').innerHTML=L.length?`<ul class="hist sec">${L.map(r=>`<li><span><b>+${jm(otMin(r))}</b> ${fd(r.tarikh)}${r.mula?' ('+t12(r.mula)+' – '+t12(r.tamat)+')':''}<small>${esc(r.cat||'')}</small></span></li>`).join('')}</ul><button class="btn s" data-x="cPdf">Jana semula borang bulan ini</button>`:'<p class="note">Belum ada kerja lebih masa direkod untuk staf ini pada bulan ini.</p>'}
 function claimPdf(bil,ym,recs,before){const J=window.jspdf;if(!J||!J.jsPDF)return toast('PDF tidak dapat dimuatkan.');
  const doc=new J.jsPDF({unit:'mm',format:'a4'});const W=210;let y=18;y=kepala(doc,['SEKSYEN PENGAMBILAN PELAJAR','BAHAGIAN PENGURUSAN AKADEMIK, JABATAN PENDAFTAR','UNIVERSITI SAINS MALAYSIA'],y,true);doc.setFont('helvetica','bold');doc.setFontSize(11);
  y+=2;doc.setLineDashPattern([0.6,0.6],0);doc.line(15,y,195,y);doc.setLineDashPattern([],0);y+=9;doc.setFontSize(10);doc.text('REKOD KERJA LEBIH MASA',20,y);y+=12;
@@ -395,7 +422,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='fClaim')return;e.
 /* ===== Admin: akaun staf ===== */
 function renderMohon(){if(ROLE!=='admin')return;
  const kp=$('kpNama');const v=kp.value;kp.innerHTML=STAF.map(([b,n])=>`<option value="${b}">${b} · ${esc(n)}</option>`).join('');if(v)kp.value=v;
- $('akses').innerHTML=`<ul class="hist">${STAF.map(([b,n])=>{const p=PROFIL[b]||{};const ada=PINSET.includes(b);
+ $('akses').innerHTML=`<ul class="hist sec">${STAF.map(([b,n])=>{const p=PROFIL[b]||{};const ada=PINSET.includes(b);
   return`<li><span><b>${b} · ${esc(n)}</b><small>${[p.jawatan,p.tel,p.alamat].filter(Boolean).map(esc).join(' · ')||'Maklumat belum diisi oleh staf'}</small></span><span class="chip ${ada?'g':'x'}">${ada?'Ada kata laluan':'Belum ada kata laluan'}</span></li>`}).join('')}</ul>`}
 const ACT={
  async setPin(){const bil=+$('kpNama').value,pw=$('kpPin').value;if(pw.length<4)return toast('Kata laluan sekurang-kurangnya 4 aksara.');
@@ -418,12 +445,11 @@ function renderStaf0(){const box=$('pStaf');const sm=staffSum(),c=sm.c;
  const cls={'Aktif':'g','Hampir luput':'y','Luput':'r','Habis':'x','Baki tak cukup':'r',Menunggu:'y',Diluluskan:'b','Tidak diluluskan':'x'};
  const mohon=REC.filter(r=>r.jenis==='guna').sort((a,b)=>(b.tarikhMohon||'').localeCompare(a.tarikhMohon||'')||(b.dicipta||'').localeCompare(a.dicipta||''));
  const P=PROFIL[sm.bil]||{};
- box.innerHTML=`<div class="big"><div><small>Baki anda</small><b>${jm(sm.aktif)}</b></div><div><small>Hampir luput (30 hari)</small><b style="color:var(--y)">${jm(sm.near)}</b></div><div><small>Telah luput</small><b style="color:var(--r)">${jm(sm.luput)}</b></div></div>
- ${sm.next?`<p class="note">Jam paling awal luput pada <b>${fd(sm.next)}</b>.</p>`:''}
- <div class="bar"><button class="btn p" data-a="newMohon">+ Permohonan cuti gantian</button><button class="btn" data-x="newClaim">+ Borang Claim</button></div>
+ box.innerHTML=`<div class="hero"><small>Baki cuti pampasan anda</small><div class="num">${jm(sm.aktif)}</div><div class="hs"><span>Hampir luput: <b>${jm(sm.near)}</b></span><span>Telah luput: <b>${jm(sm.luput)}</b></span></div>${sm.next?`<p>Jam paling awal luput pada <b>${fd(sm.next)}</b>.</p>`:''}</div>
+ <div class="acts"><button class="acard" data-a="newMohon"><span class="ic">−</span><b>Mohon cuti gantian</b><small>Guna baki jam anda</small></button><button class="acard" data-x="newClaim"><span class="ic">+</span><b>Hantar claim</b><small>Rekod kerja lebih masa</small></button></div>
  <h2 class="h2">Permohonan saya</h2>${mohon.map(r=>{const st=c.fail.includes(r)?'Baki tak cukup':stOf(r);return`<div class="rc"><div class="top"><span><b>${jm(useMin(r))}</b><br><small class="note" style="margin:0">${esc(slotTxt(slotsOf(r)))}</small><br><small class="note" style="margin:0">Dimohon ${fd(r.tarikhMohon)}${r.tarikhKeputusan?' · keputusan '+fd(r.tarikhKeputusan):''}</small></span><span class="chip ${cls[st]||'x'}">${esc(st==='Menunggu'?'Menunggu kelulusan':st)}</span></div><div class="act"><button class="btn s" data-x="borang" data-id="${esc(r.id)}">Borang PDF</button>${st==='Menunggu'&&r.dariStaf?`<button class="btn s" data-x="batal" data-id="${esc(r.id)}">Batal permohonan</button>`:''}</div></div>`}).join('')||'<p class="note">Belum ada permohonan.</p>'}
  <h2 class="h2">Claim kerja lebih masa</h2>${(()=>{const J=REC.filter(r=>r.jenis==='jam').sort((a,b)=>b.tarikh.localeCompare(a.tarikh)||(b.mula||'').localeCompare(a.mula||''));if(!J.length)return'<p class="note">Belum ada claim.</p>';
-  const yms=[...new Set(J.map(r=>r.tarikh.slice(0,7)))];return yms.map(ym=>{const[yy,mm]=ym.split('-');return`<h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">${BL[+mm-1]} ${yy}<button class="btn s" data-x="sPdf" data-ym="${ym}">Borang PDF</button></h3><ul class="hist">${J.filter(r=>r.tarikh.slice(0,7)===ym).map(r=>{const l=c.lots.find(x=>x.r.id===r.id);const st=l?l.st:stOf(r)==='Menunggu'?'Menunggu kelulusan':stOf(r);
+  const yms=[...new Set(J.map(r=>r.tarikh.slice(0,7)))];return yms.map(ym=>{const[yy,mm]=ym.split('-');return`<h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">${BL[+mm-1]} ${yy}<button class="btn s" data-x="sPdf" data-ym="${ym}">Borang PDF</button></h3><ul class="hist sec">${J.filter(r=>r.tarikh.slice(0,7)===ym).map(r=>{const l=c.lots.find(x=>x.r.id===r.id);const st=l?l.st:stOf(r)==='Menunggu'?'Menunggu kelulusan':stOf(r);
    return`<li><span><b>+${jm(otMin(r))}</b> ${fd(r.tarikh)}${r.mula?' ('+t12(r.mula)+' – '+t12(r.tamat)+')':''}<small>${l?'Luput '+fd(l.luput)+' · baki '+jm(l.baki):''}${r.cat?(l?' · ':'')+esc(r.cat):''}</small>${stOf(r)==='Menunggu'&&r.dariStaf?`<button class="btn s" data-x="batal" data-id="${esc(r.id)}" style="margin-top:4px">Batal claim</button>`:''}</span><span class="chip ${cls[st]||(st==='Menunggu kelulusan'?'y':'x')}">${esc(st)}</span></li>`}).join('')}</ul>`}).join('')})()}
  <h2 class="h2">Maklumat saya</h2><form id="fProf" class="rc"><div class="grid"><label class="w">Alamat tetap<textarea id="pfAlamat" rows="2">${esc(P.alamat||'')}</textarea></label><label>No. telefon<input id="pfTel" type="tel" inputmode="tel" value="${esc(P.tel||'')}"></label><label>Jawatan<input id="pfJaw" value="${esc(P.jawatan||'')}"></label><label class="w">Alamat semasa cuti<textarea id="pfCuti" rows="2">${esc(P.cuti||'')}</textarea></label></div><div class="act"><button class="btn s p" type="submit">Simpan maklumat</button><small class="note" style="margin:0">Maklumat ini diisi ke dalam borang PDF.</small></div></form>
  <details><summary>Tukar kata laluan</summary><form id="fPw" class="rc"><div class="grid"><label>Kata laluan semasa<input id="pwLama" type="password" autocomplete="current-password"></label><label>Kata laluan baharu<input id="pwBaru" type="password" autocomplete="new-password"></label></div><div class="act"><button class="btn s p" type="submit">Tukar</button></div></form></details>
