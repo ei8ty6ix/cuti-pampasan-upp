@@ -306,7 +306,7 @@ function detail(){const c=compute(cur);
  const cls={'Aktif':'g','Hampir luput':'y','Luput':'r','Habis':'x','Baki tak cukup':'r',Menunggu:'y',Diluluskan:'b','Tidak diluluskan':'x'};
  open('staf',`<div class="mh"><span class="tag">${cur}</span><h2>${esc(NAMA(cur))}</h2><button class="btn s" data-a="close" aria-label="Tutup">✕</button></div><div class="bd">
  <div class="big"><div><small>Baki</small><b>${jm(c.aktif)}</b></div><div><small>Hampir luput</small><b style="color:var(--y)">${jm(c.near)}</b></div><div><small>Telah luput</small><b style="color:var(--r)">${jm(c.luput)}</b></div></div>
- <div class="bar"><button class="btn p" data-a="newOT">+ Kerja lebih masa</button><button class="btn" data-a="newMohon">− Permohonan cuti gantian</button></div>
+ 
  <h3>Sejarah</h3><ul class="hist">${items.map(i=>`<li><span>${i.h}<small>${i.s}</small></span><span class="chip ${cls[i.st]}">${i.st}</span></li>`).join('')||'<li class="note">Belum ada rekod.</li>'}</ul>
  <p class="note">Jumlah terkumpul ${jm(c.total)} · digunakan ${jm(c.guna)}. Untuk padam atau ubah status, buka menu Rekod Pampasan.</p></div>`)}
 const staffSel=(v)=>`<select id="mS">${STAF.map(([b,n])=>`<option value="${b}"${b===v?' selected':''}>${b} · ${esc(n)}</option>`).join('')}</select>`;
