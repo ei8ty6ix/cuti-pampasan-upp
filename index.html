@@ -183,14 +183,14 @@ body[data-role=staf] header .top{max-width:860px;margin:0 auto}.rc .top>span.chi
 </style>
 </head>
 <body>
-<div id="login"><div class="box"><img class="llogo" src="logo.png" alt="Universiti Sains Malaysia · APEX"><h1>Sistem Cuti Pampasan</h1><p class="note" style="margin:0">Seksyen Pengambilan Pelajar · USM</p>
+<div id="login"><div class="box"><img class="llogo" src="logo.png" alt="Universiti Sains Malaysia · APEX"><h1>Sistem Cuti Pampasan</h1><p class="note" style="margin:0">Unit Pengambilan Pelajar, Bahagian Pengurusan Akademik · USM</p>
 <form id="fApi" hidden style="text-align:left;margin:16px 0 8px"><p class="note">Sistem belum disambungkan ke Google Sheet. Tampal URL Web App Apps Script (berakhir dengan /exec).</p><input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;margin:4px 0 8px"><button class="btn p" type="submit" style="width:100%">Sambung</button></form>
 <div id="lMain"><div class="seg"><button type="button" class="btn p" id="tStaf" style="flex:1">Staf</button><button type="button" class="btn" id="tAdmin" style="flex:1">Admin</button></div>
 <form id="fLogin" style="text-align:left;margin:16px 0 8px"><div id="lNamaW"><label class="note" for="lNama" style="margin:0">Nama</label><select id="lNama" style="width:100%;margin:4px 0 12px"></select></div><label class="note" for="lPin" style="margin:0">Kata laluan</label><input id="lPin" type="password" autocomplete="current-password" style="width:100%;margin:4px 0 6px"><p id="lErr" style="color:var(--r);min-height:1.2em;margin:4px 0;font-size:14px"></p><button class="btn p" id="lBtn" type="submit" style="width:100%;font-size:17px;min-height:50px">Log masuk</button></form>
 <p class="note" id="loginNote">Kata laluan staf diberikan oleh Kerani Cuti.</p></div></div></div>
 <header>
  <div class="top"><img class="hlogo" src="logo.png" alt="USM APEX"><div class="ttl"><h1>Cuti Pampasan</h1>
- <p>Seksyen Pengambilan Pelajar · <span id="today"></span></p></div><button class="out" id="keluar">Log keluar</button></div>
+ <p>Unit Pengambilan Pelajar, Bahagian Pengurusan Akademik · <span id="today"></span></p></div><button class="out" id="keluar">Log keluar</button></div>
  <nav id="nav"><a href="#dash" id="nDash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg>Dashboard</a><a href="#baki" id="nBaki"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg>Baki Staf</a><a href="#rekod" id="nRekod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M9 4a2 2 0 0 0-2 2H5v15h14V6h-2a2 2 0 0 0-2-2M8.5 13l2.5 2.5 4.5-5"/></svg>Rekod &amp; Kelulusan</a><a href="#claim" id="nClaim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>Claim Kerja Lebih Masa</a><a href="#mohon" id="nMohon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Akaun Staf</a></nav>
 </header>
 <main>
@@ -360,7 +360,7 @@ function kepala(doc,lines,y,bold){const W=210;if(LOGO){try{doc.addImage(LOGO,'PN
  doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(11);lines.forEach(l=>{doc.text(l,W/2,y,{align:'center'});y+=5.5});return y}
 function borangPdf({bil,t,sl,before,req,st,tk,pr}){const J=window.jspdf;if(!J||!J.jsPDF){toast('PDF tidak dapat dimuatkan.');return false}const r={bil};
  const doc=new J.jsPDF({unit:'mm',format:'a4'});const W=210;let y=20;
- y=kepala(doc,['SEKSYEN PENGAMBILAN PELAJAR','BAHAGIAN PENGURUSAN AKADEMIK','JABATAN PENDAFTAR','UNIVERSITI SAINS MALAYSIA'],y,false)+1;doc.setFontSize(11);doc.setFont('helvetica','normal');
+ y=kepala(doc,['UNIT PENGAMBILAN PELAJAR','BAHAGIAN PENGURUSAN AKADEMIK','JABATAN PENDAFTAR','UNIVERSITI SAINS MALAYSIA'],y,false)+1;doc.setFontSize(11);doc.setFont('helvetica','normal');
  doc.line(15,y,195,y);y+=10;doc.setFont('helvetica','bold');doc.text('BORANG PERMOHONAN CUTI GANTIAN',W/2,y,{align:'center'});y+=10;doc.setFont('helvetica','normal');doc.setFontSize(10);
  const row=(k,v)=>{doc.text(k,20,y);doc.text(': '+v,70,y);doc.line(72,y+1,190,y+1);y+=9};
  const P=pr||{};const rowL=(k,v)=>{const ls=v?doc.splitTextToSize(String(v).toUpperCase(),116):[''];doc.text(k,20,y);ls.forEach((l,i)=>{doc.text((i?'  ':': ')+l,70,y);doc.line(72,y+1,190,y+1);y+=(i<ls.length-1?6:9)})};
@@ -496,7 +496,7 @@ function cBulanRecs(bil,ym){return REC.filter(r=>r.bil===bil&&r.jenis==='jam'&&s
 function cAda(){if(!$('cAda'))return;const bil=+$('cS').value,ym=$('cB').value;const L=cBulanRecs(bil,ym);
  $('cAda').innerHTML=L.length?`<ul class="hist sec">${L.map(r=>`<li><span><b>+${jm(otMin(r))}</b> ${fd(r.tarikh)}${r.mula?' ('+t12(r.mula)+' – '+t12(r.tamat)+')':''}<small>${esc(r.cat||'')}</small></span></li>`).join('')}</ul><button class="btn s" data-x="cPdf">Jana semula borang bulan ini</button>`:'<p class="note">Belum ada kerja lebih masa direkod untuk staf ini pada bulan ini.</p>'}
 function claimPdf(bil,ym,recs,before){const J=window.jspdf;if(!J||!J.jsPDF)return toast('PDF tidak dapat dimuatkan.');
- const doc=new J.jsPDF({unit:'mm',format:'a4'});const W=210;let y=18;y=kepala(doc,['SEKSYEN PENGAMBILAN PELAJAR','BAHAGIAN PENGURUSAN AKADEMIK, JABATAN PENDAFTAR','UNIVERSITI SAINS MALAYSIA'],y,true);doc.setFont('helvetica','bold');doc.setFontSize(11);
+ const doc=new J.jsPDF({unit:'mm',format:'a4'});const W=210;let y=18;y=kepala(doc,['UNIT PENGAMBILAN PELAJAR','BAHAGIAN PENGURUSAN AKADEMIK, JABATAN PENDAFTAR','UNIVERSITI SAINS MALAYSIA'],y,true);doc.setFont('helvetica','bold');doc.setFontSize(11);
  y+=2;doc.setLineDashPattern([0.6,0.6],0);doc.line(15,y,195,y);doc.setLineDashPattern([],0);y+=9;doc.setFontSize(10);doc.text('REKOD KERJA LEBIH MASA',20,y);y+=12;
  doc.text('Nama',20,y);doc.setFont('helvetica','normal');doc.text(': '+(namaPenuh(bil)||NAMA(bil)).toUpperCase(),52,y);doc.setLineDashPattern([0.4,0.8],0);doc.line(55,y+1,130,y+1);doc.setLineDashPattern([],0);y+=9;
  const[yy,mm]=ym.split('-');doc.setFont('helvetica','bold');doc.text('Bulan & Tahun',20,y);doc.setFont('helvetica','normal');doc.text(': '+BLN[+mm-1]+' '+yy,52,y);doc.setLineDashPattern([0.4,0.8],0);doc.line(55,y+1,130,y+1);doc.setLineDashPattern([],0);y+=11;
